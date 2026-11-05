@@ -1,43 +1,26 @@
-/* Chaelvin Legally — v2 interactions. No dependencies. */
+/* Chaelvin Legally — small, quiet interactions. No dependencies. */
 (function () {
   "use strict";
 
   var root = document.documentElement;
   var $ = function (sel, ctx) { return (ctx || document).querySelector(sel); };
-  var $$ = function (sel, ctx) { return Array.prototype.slice.call((ctx || document).querySelectorAll(sel)); };
+  var $$ = function (sel, ctx) {
+    return Array.prototype.slice.call((ctx || document).querySelectorAll(sel));
+  };
 
   /* ---------------- Theme ---------------- */
   var themeBtn = $("#themeToggle");
-  function applyTheme(theme) {
-    root.dataset.theme = theme;
-    try { localStorage.setItem("cl-theme", theme); } catch (e) {}
-  }
   if (themeBtn) {
     themeBtn.addEventListener("click", function () {
-      applyTheme(root.dataset.theme === "light" ? "dark" : "light");
+      var next = root.dataset.theme === "light" ? "dark" : "light";
+      root.dataset.theme = next;
+      try { localStorage.setItem("cl-theme", next); } catch (e) {}
     });
   }
 
-  /* ---------------- Header ---------------- */
-  var header = $("#siteHeader");
+  /* ---------------- Mobile menu ---------------- */
   var menuBtn = $("#menuBtn");
   var nav = $("#nav");
-  var lastY = window.scrollY;
-
-  function onScrollHeader() {
-    var y = window.scrollY;
-    if (header) {
-      header.classList.toggle("is-scrolled", y > 12);
-      var menuOpen = nav && nav.classList.contains("is-open");
-      if (!menuOpen) {
-        if (y > 520 && y > lastY + 6) header.classList.add("is-hidden");
-        if (y < lastY - 6 || y < 200) header.classList.remove("is-hidden");
-      }
-    }
-    lastY = y;
-    updateProgress();
-    updateToTop();
-  }
 
   function closeMenu() {
     if (!nav || !menuBtn) return;
@@ -54,44 +37,38 @@
       menuBtn.setAttribute("aria-label", open ? "Tutup menu" : "Buka menu");
       document.body.classList.toggle("no-scroll", open);
     });
-    $$("a", nav).forEach(function (a) { a.addEventListener("click", closeMenu); });
+    $$("a", nav).forEach(function (link) {
+      link.addEventListener("click", closeMenu);
+    });
   }
 
-  /* ---------------- Reading progress ---------------- */
+  /* ---------------- Header hairline + progress + back to top ---------------- */
+  var header = $("#siteHeader");
   var progress = $("#progress span");
-  function updateProgress() {
-    if (!progress) return;
-    var h = document.documentElement.scrollHeight - window.innerHeight;
-    var p = h > 0 ? Math.min(1, Math.max(0, window.scrollY / h)) : 0;
-    progress.style.transform = "scaleX(" + p + ")";
+  var toTop = $("#toTop");
+
+  function onScroll() {
+    if (header) header.classList.toggle("is-scrolled", window.scrollY > 8);
+    if (progress) {
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      var ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      progress.style.transform = "scaleX(" + ratio + ")";
+    }
+    if (toTop) toTop.classList.toggle("is-visible", window.scrollY > 640);
   }
 
-  /* ---------------- Back to top ---------------- */
-  var toTop = $("#toTop");
-  function updateToTop() {
-    if (toTop) toTop.classList.toggle("is-visible", window.scrollY > 700);
-  }
   if (toTop) {
     toTop.addEventListener("click", function () {
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
   }
 
-  /* ---------------- Reveal ---------------- */
-  var revealEls = $$(".reveal");
-  if (revealEls.length && "IntersectionObserver" in window) {
-    var ro = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-in");
-          ro.unobserve(entry.target);
-        }
-      });
-    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.05 });
-    revealEls.forEach(function (el) { ro.observe(el); });
-  } else {
-    revealEls.forEach(function (el) { el.classList.add("is-in"); });
-  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", function () {
+    if (window.innerWidth > 760) closeMenu();
+    onScroll();
+  });
+  onScroll();
 
   /* ---------------- Toast ---------------- */
   var toast = $("#toast");
@@ -101,10 +78,12 @@
     toast.textContent = message;
     toast.classList.add("is-visible");
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { toast.classList.remove("is-visible"); }, 2200);
+    toastTimer = setTimeout(function () {
+      toast.classList.remove("is-visible");
+    }, 2200);
   }
 
-  /* ---------------- Copy ---------------- */
+  /* ---------------- Copy link / citation ---------------- */
   function copyText(text) {
     if (navigator.clipboard && window.isSecureContext) {
       return navigator.clipboard.writeText(text);
@@ -117,184 +96,86 @@
       ta.style.opacity = "0";
       document.body.appendChild(ta);
       ta.select();
-      try { document.execCommand("copy"); resolve(); }
-      catch (e) { reject(e); }
+      try {
+        document.execCommand("copy");
+        resolve();
+      } catch (e) {
+        reject(e);
+      }
       document.body.removeChild(ta);
     });
   }
 
   $$("[data-copy]").forEach(function (btn) {
     btn.addEventListener("click", function () {
-      copyText(btn.getAttribute("data-copy")).then(function () {
-        showToast("Tautan disalin.");
-        var original = btn.innerHTML;
-        btn.innerHTML = '<svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>';
-        setTimeout(function () { btn.innerHTML = original; }, 1400);
-      }).catch(function () { showToast("Gagal menyalin. Silakan salin manual."); });
+      copyText(btn.getAttribute("data-copy"))
+        .then(function () {
+          var isCitation = btn.classList.contains("btn-small");
+          showToast(isCitation ? "Sitasi disalin." : "Tautan disalin.");
+          var original = btn.innerHTML;
+          if (isCitation) {
+            btn.textContent = "Tersalin";
+          } else {
+            btn.innerHTML =
+              '<svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>';
+          }
+          setTimeout(function () {
+            btn.innerHTML = original;
+          }, 1600);
+        })
+        .catch(function () {
+          showToast("Gagal menyalin. Silakan salin manual.");
+        });
     });
-  });
-
-  /* ---------------- Article search + filter ---------------- */
-  var searchInput = $("#searchInput");
-  var grid = $("#articlesGrid");
-  if (searchInput && grid) {
-    var cards = $$(".card", grid);
-    var chips = $$(".chip");
-    var empty = $("#emptyState");
-    var activeCat = "Semua";
-
-    function normalize(s) {
-      return (s || "").toLowerCase().replace(/\s+/g, " ").trim();
-    }
-    function applyFilter() {
-      var q = normalize(searchInput.value);
-      var shown = 0;
-      cards.forEach(function (card) {
-        var text = normalize(card.textContent);
-        var cat = card.getAttribute("data-category") || "";
-        var ok = (activeCat === "Semua" || cat === activeCat) && (!q || text.indexOf(q) !== -1);
-        card.hidden = !ok;
-        if (ok) shown++;
-      });
-      if (empty) empty.hidden = shown !== 0;
-    }
-
-    searchInput.addEventListener("input", applyFilter);
-    searchInput.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") {
-        searchInput.value = "";
-        applyFilter();
-      }
-    });
-    chips.forEach(function (chip) {
-      chip.addEventListener("click", function () {
-        chips.forEach(function (c) { c.classList.remove("is-active"); });
-        chip.classList.add("is-active");
-        activeCat = chip.getAttribute("data-filter") || "Semua";
-        applyFilter();
-      });
-    });
-  }
-
-  /* Focus search with "/" */
-  document.addEventListener("keydown", function (e) {
-    var tag = (document.activeElement && document.activeElement.tagName) || "";
-    if (e.key === "/" && searchInput && tag !== "INPUT" && tag !== "TEXTAREA") {
-      e.preventDefault();
-      searchInput.focus();
-    }
-  });
-
-  /* ---------------- Lightbox ---------------- */
-  var lightbox = $("#lightbox");
-  var lightboxImg = $("#lightboxImg");
-  var lightboxCaption = $("#lightboxCaption");
-  var lastFocus = null;
-
-  function openLightbox(src, title) {
-    if (!lightbox || !lightboxImg) return;
-    lastFocus = document.activeElement;
-    lightboxImg.src = src;
-    lightboxImg.alt = title ? "Poster hukum: " + title : "Poster hukum";
-    lightboxImg.hidden = false;
-    if (lightboxCaption) lightboxCaption.textContent = title || "";
-    lightbox.hidden = false;
-    document.body.classList.add("no-scroll");
-    var closeBtn = $(".lightbox-close", lightbox);
-    if (closeBtn) closeBtn.focus();
-  }
-  function closeLightbox() {
-    if (!lightbox) return;
-    lightbox.hidden = true;
-    if (lightboxImg) { lightboxImg.src = ""; lightboxImg.hidden = true; }
-    document.body.classList.remove("no-scroll");
-    if (lastFocus && lastFocus.focus) lastFocus.focus();
-  }
-  $$(".poster-card").forEach(function (card) {
-    card.addEventListener("click", function () {
-      openLightbox(card.getAttribute("data-full"), card.getAttribute("data-title"));
-    });
-  });
-  if (lightbox) {
-    $$("[data-close]", lightbox).forEach(function (el) {
-      el.addEventListener("click", closeLightbox);
-    });
-  }
-
-  /* ---------------- Video modal ---------------- */
-  var videoModal = $("#videoModal");
-  var videoPlayer = $("#videoPlayer");
-  function openVideo(src) {
-    if (!videoModal || !videoPlayer) return;
-    lastFocus = document.activeElement;
-    videoPlayer.src = src;
-    videoModal.hidden = false;
-    document.body.classList.add("no-scroll");
-    videoPlayer.play().catch(function () {});
-    var closeBtn = $(".lightbox-close", videoModal);
-    if (closeBtn) closeBtn.focus();
-  }
-  function closeVideo() {
-    if (!videoModal || !videoPlayer) return;
-    videoPlayer.pause();
-    videoPlayer.removeAttribute("src");
-    videoPlayer.load();
-    videoModal.hidden = true;
-    document.body.classList.remove("no-scroll");
-    if (lastFocus && lastFocus.focus) lastFocus.focus();
-  }
-  $$("[data-video]").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      openVideo(btn.getAttribute("data-video"));
-    });
-  });
-  if (videoModal) {
-    $$("[data-close-video]", videoModal).forEach(function (el) {
-      el.addEventListener("click", closeVideo);
-    });
-  }
-
-  document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape") {
-      if (lightbox && !lightbox.hidden) closeLightbox();
-      if (videoModal && !videoModal.hidden) closeVideo();
-      if (nav && nav.classList.contains("is-open")) closeMenu();
-    }
   });
 
   /* ---------------- Table of contents ---------------- */
   var tocLinks = $$(".toc-link");
-  if (tocLinks.length && "IntersectionObserver" in window) {
-    var headings = tocLinks.map(function (link) {
-      var id = link.getAttribute("href").slice(1);
-      return document.getElementById(id);
-    }).filter(Boolean);
-
+  if (tocLinks.length) {
     var byId = {};
-    tocLinks.forEach(function (link) { byId[link.getAttribute("href").slice(1)] = link; });
+    tocLinks.forEach(function (link) {
+      var id = link.getAttribute("href").slice(1);
+      (byId[id] = byId[id] || []).push(link);
+    });
 
-    var current = null;
-    var tocObserver = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        if (current) current.classList.remove("is-active");
-        var link = byId[entry.target.id];
-        if (link) {
-          link.classList.add("is-active");
-          current = link;
-        }
+    var headings = Object.keys(byId)
+      .map(function (id) { return document.getElementById(id); })
+      .filter(Boolean);
+
+    function setActive(id) {
+      tocLinks.forEach(function (link) { link.classList.remove("is-active"); });
+      (byId[id] || []).forEach(function (link) { link.classList.add("is-active"); });
+    }
+
+    if (headings.length && "IntersectionObserver" in window) {
+      var current = null;
+      var observer = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            if (current === entry.target.id) return;
+            current = entry.target.id;
+            setActive(current);
+          });
+        },
+        { rootMargin: "-16% 0px -70% 0px", threshold: 0 }
+      );
+      headings.forEach(function (h) { observer.observe(h); });
+    }
+
+    $$(".toc-mobile a", document).forEach(function (link) {
+      link.addEventListener("click", function () {
+        var box = link.closest("details");
+        if (box) box.removeAttribute("open");
       });
-    }, { rootMargin: "-18% 0px -68% 0px", threshold: 0 });
-
-    headings.forEach(function (h) { tocObserver.observe(h); });
+    });
   }
 
-  /* ---------------- Init ---------------- */
-  window.addEventListener("scroll", onScrollHeader, { passive: true });
-  window.addEventListener("resize", function () {
-    if (window.innerWidth > 760) closeMenu();
-    updateProgress();
+  /* ---------------- Escape ---------------- */
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && nav && nav.classList.contains("is-open")) {
+      closeMenu();
+      if (menuBtn) menuBtn.focus();
+    }
   });
-  onScrollHeader();
-  updateToTop();
 })();

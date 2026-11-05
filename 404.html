@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="id">
+<html lang="id" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,8 +8,10 @@
 <link rel="canonical" href="https://chaelvinlegally.web.id/404.html">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <meta name="author" content="Chaelvin Bong">
-<meta name="theme-color" content="#0c0d0b" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#f7f4ec" media="(prefers-color-scheme: light)">
+<meta name="google-adsense-account" content="ca-pub-6367812763942110">
+<meta name="theme-color" content="#171512" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f5f1e8" media="(prefers-color-scheme: light)">
+<meta name="color-scheme" content="light dark">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Chaelvin Legally">
 <meta property="og:locale" content="id_ID">
@@ -33,11 +35,18 @@
 <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2V7ZRGVD97"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2V7ZRGVD97');
+</script>
 <script>
   (function () {
     try {
       var t = localStorage.getItem('cl-theme');
-      if (!t) t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      if (!t) t = 'light';
       document.documentElement.dataset.theme = t;
     } catch (e) {}
   })();
@@ -53,15 +62,13 @@
 <header class="site-header" id="siteHeader">
   <div class="wrap header-inner">
     <a class="brand" href="/" aria-label="Chaelvin Legally — beranda">
-      <span class="brand-mark" aria-hidden="true">CB</span>
-      <span class="brand-text">Chaelvin <em>Legally</em></span>
+      <span class="brand-name">Chaelvin Bong</span>
+      <span class="brand-sub">Catatan hukum</span>
     </a>
     <nav class="nav" id="nav" aria-label="Navigasi utama">
-      <a href="/#artikel">Artikel</a>
-      <a href="/#video">Video</a>
-      <a href="/#poster">Poster</a>
+      <a href="/#tulisan">Tulisan</a>
       <a href="/#tentang">Tentang</a>
-      <a class="nav-cta" href="https://sociabuzz.com/chaelvinnn/tribe" target="_blank" rel="noopener">Dukung saya <svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a href="https://sociabuzz.com/chaelvinnn/tribe" target="_blank" rel="noopener">Dukung</a>
     </nav>
     <div class="header-tools">
       <button class="icon-btn" id="themeToggle" type="button" aria-label="Ganti tema terang/gelap" title="Ganti tema">
@@ -76,43 +83,43 @@
   </div>
 </header>
 <main id="main" class="error-page wrap">
-  <p class="eyebrow">404</p>
+  <p class="kicker">404</p>
   <h1>Halaman ini tidak ditemukan.</h1>
-  <p>Tautannya mungkin sudah berubah atau salah ketik. Silakan kembali ke beranda, atau langsung pilih artikel yang ingin dibaca.</p>
-  <div class="hero-actions">
-    <a class="btn btn-primary" href="/">Kembali ke beranda <svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-    <a class="btn btn-ghost" href="/#artikel">Lihat semua artikel</a>
-  </div>
+  <p>Tautannya mungkin sudah berubah atau salah ketik. Silakan kembali ke beranda, atau langsung pilih tulisan yang ingin dibaca.</p>
+  <p class="error-links"><a href="/">Kembali ke beranda</a><a href="/#tulisan">Lihat semua tulisan</a></p>
 </main>
 
 <footer class="site-footer">
   <div class="wrap footer-grid">
     <div class="footer-brand">
       <a class="brand" href="/">
-        <span class="brand-mark" aria-hidden="true">CB</span>
-        <span class="brand-text">Chaelvin <em>Legally</em></span>
+        <span class="brand-name">Chaelvin Bong</span>
+        <span class="brand-sub">Catatan hukum</span>
       </a>
-      <p>Blog analisis hukum oleh Chaelvin Bong. Dibuat untuk siapa pun yang ingin memahami hukum tanpa harus tenggelam dalam jargon.</p>
-      <div class="socials"><a class="social " href="https://www.instagram.com/yesitsvin_/" target="_blank" rel="noopener me" aria-label="Instagram — @yesitsvin_"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor" stroke="none"/></svg><span>Instagram</span></a><a class="social " href="https://www.tiktok.com/@chaelvin_bong" target="_blank" rel="noopener me" aria-label="TikTok — @chaelvin_bong"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M15 4v9.5a4.5 4.5 0 1 1-4-4.47"/><path d="M15 4c.4 2.3 1.9 3.8 4.5 4"/></svg><span>TikTok</span></a><a class="social " href="https://www.linkedin.com/in/chaelvin-bong-a5a801290/" target="_blank" rel="noopener me" aria-label="LinkedIn — Chaelvin Bong"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4"/></svg><span>LinkedIn</span></a></div>
+      <p>Analisis hukum oleh Chaelvin Bong, mahasiswa Hukum Bisnis di Podomoro University.</p>
     </div>
     <nav class="footer-nav" aria-label="Navigasi footer">
-      <h2>Jelajahi</h2>
-      <a href="/#artikel">Artikel</a>
-      <a href="/#video">Video</a>
-      <a href="/#poster">Poster</a>
+      <h2>Halaman</h2>
+      <a href="/#tulisan">Tulisan</a>
       <a href="/#tentang">Tentang</a>
+      <a href="https://sociabuzz.com/chaelvinnn/tribe" target="_blank" rel="noopener">Dukung</a>
     </nav>
     <div class="footer-nav">
-      <h2>Terhubung</h2>
-      <a href="/feed.xml">RSS Feed</a>
-      <a href="/llms.txt">llms.txt</a>
+      <h2>Lainnya</h2>
+      <a href="/feed.xml">RSS</a>
       <a href="/sitemap.xml">Sitemap</a>
-      <a href="https://sociabuzz.com/chaelvinnn/tribe" target="_blank" rel="noopener">Dukung lewat Sociabuzz</a>
+      <a href="/llms.txt">llms.txt</a>
+    </div>
+    <div class="footer-nav">
+      <h2>Terhubung</h2>
+      <a href="https://www.instagram.com/yesitsvin_/" target="_blank" rel="noopener me">Instagram</a>
+      <a href="https://www.tiktok.com/@chaelvin_bong" target="_blank" rel="noopener me">TikTok</a>
+      <a href="https://www.linkedin.com/in/chaelvin-bong-a5a801290/" target="_blank" rel="noopener me">LinkedIn</a>
     </div>
   </div>
   <div class="wrap footer-bottom">
-    <p>© 2026 Chaelvin Legally. Hak cipta atas tulisan tetap milik penulis.</p>
-    <p class="disclaimer">Artikel di situs ini bersifat edukasi dan bukan nasihat hukum untuk kasus tertentu.</p>
+    <p>© 2026 Chaelvin Legally. Tulisan tetap milik penulis.</p>
+    <p class="disclaimer">Bersifat edukasi, bukan nasihat hukum untuk kasus tertentu.</p>
   </div>
 </footer>
 <button class="to-top" id="toTop" type="button" aria-label="Kembali ke atas"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>

@@ -13,6 +13,7 @@ import json
 import re
 import unicodedata
 from pathlib import Path
+from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = Path(__file__).resolve().parent / "source"
@@ -157,86 +158,6 @@ SEO_TITLES = {
     "pembajakan-byon-combat-showbiz-vol-5": "Pembajakan Byon Combat Vol 5: Analisis Hak Cipta",
 }
 
-# Featured article on the homepage (newest).
-FEATURED = ARTICLES[0]["slug"]
-
-CATEGORIES = ["Semua", "Hak Cipta", "Hukum Pidana", "Hukum Perdata", "Data Pribadi", "Perlindungan Konsumen"]
-
-VIDEOS = [
-    {
-        "title": "Juru Parkir Liar Yang Meresahkan",
-        "desc": "Membahas persoalan juru parkir liar dari sudut pandang hukum.",
-        "duration": "0:54",
-        "file": "video/Juru Parkir Liar Yang Meresahkan.mp4",
-        "poster": "poster/Juru Parkir Liar.png",
-    },
-    {
-        "title": "Kecelakaan Truk VS Supercar di Jalanan",
-        "desc": "Siapa yang bertanggung jawab ketika kecelakaan melibatkan kendaraan bernilai tinggi?",
-        "duration": "1:52",
-        "file": "video/Kecelakaan Truk VS Supercar di Jalanan.mp4",
-        "poster": "poster/Truk VS Supercar.png",
-    },
-    {
-        "title": "Melawan Pembullyan di Mata Hukum",
-        "desc": "Perbuatan bullying dan konsekuensi hukumnya di Indonesia.",
-        "duration": "1:23",
-        "file": "video/Melawan Pembullyan di Mata Hukum.mp4",
-        "poster": "poster/Melawan Pembullyan.png",
-    },
-    {
-        "title": "Pekerja vs Bank",
-        "desc": "Membahas relasi pekerja, kreditur, dan perlindungan hukum.",
-        "duration": "3:12",
-        "file": "video/Pekerja vs Bank.mp4",
-        "poster": "poster/Pekerja VS Bank (Kreditur).png",
-    },
-    {
-        "title": "Pelanggaran Rumah Sakit Meminta Uang Muka",
-        "desc": "Apakah rumah sakit boleh menolak pasien sebelum uang muka dibayar?",
-        "duration": "2:21",
-        "file": "video/Pelanggaran Rumah Sakit Meminta Uang Muka.mp4",
-        "poster": "poster/Rumah Sakit Minta Uang Muka.png",
-    },
-    {
-        "title": "Penghinaan Presiden dan/atau Wakil Presiden",
-        "desc": "Batas antara kritik, penghinaan, dan delik terhadap kepala negara.",
-        "duration": "2:36",
-        "file": "video/Penghinaan Presiden dan atau Wakil Presiden.mp4",
-        "poster": "poster/Penghinaan Presiden dan Atau Wakil Presiden.png",
-    },
-    {
-        "title": "Penjelasan Beyond The Bar",
-        "desc": "Penjelasan singkat mengenai konsep dan konteks Beyond The Bar.",
-        "duration": "1:12",
-        "file": "video/Penjelasan Beyond The Bar.mp4",
-        "poster": "poster/Beyond The Bar.png",
-    },
-    {
-        "title": "Perusakan Mata Uang Rupiah",
-        "desc": "Konsekuensi hukum merusak, mencoret, atau memperlakukan rupiah secara sembarangan.",
-        "duration": "1:42",
-        "file": "video/Perusakam Mata Uang Rupiah.mp4",
-        "poster": "poster/Perusakan Mata Uang Rupiah.png",
-    },
-]
-
-POSTERS = [
-    {"title": "Beyond The Bar", "file": "poster/Beyond The Bar.png"},
-    {"title": "Juru Parkir Liar", "file": "poster/Juru Parkir Liar.png"},
-    {"title": "Melawan Pembullyan", "file": "poster/Melawan Pembullyan.png"},
-    {"title": "Pekerja VS Bank (Kreditur)", "file": "poster/Pekerja VS Bank (Kreditur).png"},
-    {"title": "Penghinaan Presiden dan/atau Wakil Presiden", "file": "poster/Penghinaan Presiden dan Atau Wakil Presiden.png"},
-    {"title": "Perusakan Mata Uang Rupiah", "file": "poster/Perusakan Mata Uang Rupiah.png"},
-    {"title": "Rumah Sakit Minta Uang Muka", "file": "poster/Rumah Sakit Minta Uang Muka.png"},
-    {"title": "Truk VS Supercar", "file": "poster/Truk VS Supercar.png"},
-]
-
-TOPICS = [
-    "Hukum Pidana", "Hukum Perdata", "Hak Cipta", "Perlindungan Konsumen",
-    "Data Pribadi", "Hukum Bisnis", "Analisis Kasus",
-]
-
 # ---------------------------------------------------------------------------
 # Helpers
 # ---------------------------------------------------------------------------
@@ -267,17 +188,8 @@ def source_path(a: dict) -> Path:
     return SRC / f"{a['slug']}.txt"
 
 
-def cover(a: dict) -> str:
-    return f"/assets/img/cover-{a['slug']}.webp"
-
-
 def og_image(a: dict) -> str:
     return f"/assets/og/{a['slug']}.jpg"
-
-
-def thumb(path: str) -> str:
-    """Map a poster PNG to its optimised WebP sibling."""
-    return "/assets/img/poster-" + slugify(Path(path).stem) + ".webp"
 
 
 def plain_text(fragment: str) -> str:
@@ -618,15 +530,13 @@ def header(article_base: str = "") -> str:
 <header class="site-header" id="siteHeader">
   <div class="wrap header-inner">
     <a class="brand" href="/" aria-label="{SITE_NAME} — beranda">
-      <span class="brand-mark" aria-hidden="true">CB</span>
-      <span class="brand-text">Chaelvin <em>Legally</em></span>
+      <span class="brand-name">{AUTHOR_NAME}</span>
+      <span class="brand-sub">Catatan hukum</span>
     </a>
     <nav class="nav" id="nav" aria-label="Navigasi utama">
-      <a href="/#artikel">Artikel</a>
-      <a href="/#video">Video</a>
-      <a href="/#poster">Poster</a>
+      <a href="/#tulisan">Tulisan</a>
       <a href="/#tentang">Tentang</a>
-      <a class="nav-cta" href="{SUPPORT_URL}" target="_blank" rel="noopener">Dukung saya {icon('arrow')}</a>
+      <a href="{SUPPORT_URL}" target="_blank" rel="noopener">Dukung</a>
     </nav>
     <div class="header-tools">
       <button class="icon-btn" id="themeToggle" type="button" aria-label="Ganti tema terang/gelap" title="Ganti tema">
@@ -649,30 +559,33 @@ def footer() -> str:
   <div class="wrap footer-grid">
     <div class="footer-brand">
       <a class="brand" href="/">
-        <span class="brand-mark" aria-hidden="true">CB</span>
-        <span class="brand-text">Chaelvin <em>Legally</em></span>
+        <span class="brand-name">{AUTHOR_NAME}</span>
+        <span class="brand-sub">Catatan hukum</span>
       </a>
-      <p>Blog analisis hukum oleh {AUTHOR_NAME}. Dibuat untuk siapa pun yang ingin memahami hukum tanpa harus tenggelam dalam jargon.</p>
-      <div class="socials">{social_links()}</div>
+      <p>Analisis hukum oleh {AUTHOR_NAME}, mahasiswa Hukum Bisnis di Podomoro University.</p>
     </div>
     <nav class="footer-nav" aria-label="Navigasi footer">
-      <h2>Jelajahi</h2>
-      <a href="/#artikel">Artikel</a>
-      <a href="/#video">Video</a>
-      <a href="/#poster">Poster</a>
+      <h2>Halaman</h2>
+      <a href="/#tulisan">Tulisan</a>
       <a href="/#tentang">Tentang</a>
+      <a href="{SUPPORT_URL}" target="_blank" rel="noopener">Dukung</a>
     </nav>
     <div class="footer-nav">
-      <h2>Terhubung</h2>
-      <a href="/feed.xml">RSS Feed</a>
-      <a href="/llms.txt">llms.txt</a>
+      <h2>Lainnya</h2>
+      <a href="/feed.xml">RSS</a>
       <a href="/sitemap.xml">Sitemap</a>
-      <a href="{SUPPORT_URL}" target="_blank" rel="noopener">Dukung lewat Sociabuzz</a>
+      <a href="/llms.txt">llms.txt</a>
+    </div>
+    <div class="footer-nav">
+      <h2>Terhubung</h2>
+      <a href="{SOCIALS['instagram'][1]}" target="_blank" rel="noopener me">Instagram</a>
+      <a href="{SOCIALS['tiktok'][1]}" target="_blank" rel="noopener me">TikTok</a>
+      <a href="{SOCIALS['linkedin'][1]}" target="_blank" rel="noopener me">LinkedIn</a>
     </div>
   </div>
   <div class="wrap footer-bottom">
-    <p>© {year} {SITE_NAME}. Hak cipta atas tulisan tetap milik penulis.</p>
-    <p class="disclaimer">Artikel di situs ini bersifat edukasi dan bukan nasihat hukum untuk kasus tertentu.</p>
+    <p>© {year} {SITE_NAME}. Tulisan tetap milik penulis.</p>
+    <p class="disclaimer">Bersifat edukasi, bukan nasihat hukum untuk kasus tertentu.</p>
   </div>
 </footer>
 <button class="to-top" id="toTop" type="button" aria-label="Kembali ke atas">{icon('up')}</button>
@@ -699,7 +612,7 @@ def page(
             + "\n</script>"
         )
     return f"""<!doctype html>
-<html lang="id">
+<html lang="id" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -708,8 +621,10 @@ def page(
 <link rel="canonical" href="{url}">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <meta name="author" content="{AUTHOR_NAME}">
-<meta name="theme-color" content="#0c0d0b" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#f7f4ec" media="(prefers-color-scheme: light)">
+<meta name="google-adsense-account" content="ca-pub-6367812763942110">
+<meta name="theme-color" content="#171512" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f5f1e8" media="(prefers-color-scheme: light)">
+<meta name="color-scheme" content="light dark">
 <meta property="og:type" content="{og_type}">
 <meta property="og:site_name" content="{SITE_NAME}">
 <meta property="og:locale" content="id_ID">
@@ -733,11 +648,18 @@ def page(
 <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2V7ZRGVD97"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){{dataLayer.push(arguments);}}
+  gtag('js', new Date());
+  gtag('config', 'G-2V7ZRGVD97');
+</script>
 <script>
   (function () {{
     try {{
       var t = localStorage.getItem('cl-theme');
-      if (!t) t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      if (!t) t = 'light';
       document.documentElement.dataset.theme = t;
     }} catch (e) {{}}
   }})();
@@ -753,60 +675,30 @@ def page(
 """
 
 
-def post_meta(a: dict, wc: int) -> str:
-    minutes = max(1, round(wc / 210))
-    return (
-        f'<span class="meta-item"><time datetime="{a["date"]}">{id_date(a["date"])}</time></span>'
-        f'<span class="meta-dot" aria-hidden="true"></span>'
-        f'<span class="meta-item">{minutes} menit baca</span>'
-    )
-
-
-def article_card(a: dict, wc: int, klass: str = "") -> str:
+def article_entry(a: dict, wc: int) -> str:
     minutes = max(1, round(wc / 210))
     return f"""
-<article class="card {klass}" data-category="{html.escape(a['category'])}">
-  <a class="card-link" href="/artikel/{a['slug']}.html">
-    <div class="card-media">
-      <img src="{cover(a)}" alt="Ilustrasi artikel {html.escape(a['card_title'])}" width="1200" height="630" loading="lazy" decoding="async">
-      <span class="card-cat">{html.escape(a['category'])}</span>
-    </div>
-    <div class="card-body">
-      <h3 class="card-title">{html.escape(a['card_title'])}</h3>
-      <p class="card-excerpt">{html.escape(a['excerpt'])}</p>
-      <div class="card-meta">
-        <time datetime="{a['date']}">{short_date(a['date'])}</time>
-        <span aria-hidden="true">·</span>
-        <span>{minutes} menit baca</span>
-        <span class="card-arrow" aria-hidden="true">{icon('arrow')}</span>
-      </div>
-    </div>
-  </a>
+<article class="entry">
+  <div class="entry-meta">
+    <time datetime="{a['date']}">{short_date(a['date'])}</time>
+    <span>{html.escape(a['category'])}</span>
+  </div>
+  <div class="entry-main">
+    <h3 class="entry-title"><a href="/artikel/{a['slug']}.html">{html.escape(a['card_title'])}</a></h3>
+    <p class="entry-excerpt">{html.escape(a['excerpt'])}</p>
+    <p class="entry-foot"><span>{minutes} menit baca</span><a href="/artikel/{a['slug']}.html" aria-label="Baca {html.escape(a['card_title'])}">Baca tulisan <span aria-hidden="true">→</span></a></p>
+  </div>
 </article>"""
 
 
-def featured_card(a: dict, wc: int) -> str:
-    minutes = max(1, round(wc / 210))
+def related_entry(b: dict) -> str:
     return f"""
-<article class="featured reveal">
-  <a class="featured-link" href="/artikel/{a['slug']}.html">
-    <div class="featured-media">
-      <img src="{cover(a)}" alt="Ilustrasi artikel {html.escape(a['card_title'])}" width="1200" height="630" decoding="async">
-      <span class="featured-badge">Artikel terbaru</span>
-    </div>
-    <div class="featured-body">
-      <span class="eyebrow">{html.escape(a['category'])}</span>
-      <h3>{html.escape(a['card_title'])}</h3>
-      <p>{html.escape(a['excerpt'])}</p>
-      <div class="featured-meta">
-        <time datetime="{a['date']}">{id_date(a['date'])}</time>
-        <span aria-hidden="true">·</span>
-        <span>{minutes} menit baca</span>
-      </div>
-      <span class="text-link">Baca analisisnya {icon('arrow')}</span>
-    </div>
-  </a>
-</article>"""
+      <li>
+        <a href="/artikel/{b['slug']}.html">
+          <span class="related-date">{short_date(b['date'])}</span>
+          <span class="related-title">{html.escape(b['card_title'])}</span>
+        </a>
+      </li>"""
 
 
 # ---------------------------------------------------------------------------
@@ -816,49 +708,7 @@ def featured_card(a: dict, wc: int) -> str:
 
 def build_index() -> str:
     order = {a["slug"]: word_count(transform_content(source_path(a).read_text())[0]) for a in ARTICLES}
-    featured = ARTICLES_BY_SLUG[FEATURED]
-    rest = [a for a in ARTICLES if a["slug"] != FEATURED]
-
-    stats = [
-        (len(ARTICLES), "Artikel"),
-        (len(VIDEOS), "Video"),
-        (len(POSTERS), "Poster"),
-    ]
-    stats_html = "".join(
-        f'<div class="stat"><strong>{n}</strong><span>{label}</span></div>' for n, label in stats
-    )
-
-    ticker_items = "".join(f"<span>{t}</span><i aria-hidden=\"true\">✦</i>" for t in TOPICS)
-
-    chips = "".join(
-        f'<button class="chip{" is-active" if c == "Semua" else ""}" type="button" data-filter="{html.escape(c)}">{html.escape(c)}</button>'
-        for c in CATEGORIES
-    )
-
-    video_cards = ""
-    for i, v in enumerate(VIDEOS, 1):
-        video_cards += f"""
-      <article class="video-card reveal">
-        <button class="video-frame" type="button" data-video="{html.escape(v['file'])}" aria-label="Putar video: {html.escape(v['title'])}">
-          <img src="{html.escape(thumb(v['poster']))}" alt="Poster video {html.escape(v['title'])}" width="720" height="1280" loading="lazy" decoding="async">
-          <span class="video-play">{icon('play')}</span>
-          <span class="video-index">{i:02d}</span>
-          <span class="video-duration">{html.escape(v['duration'])}</span>
-        </button>
-        <div class="video-body">
-          <h3>{html.escape(v['title'])}</h3>
-          <p>{html.escape(v['desc'])}</p>
-        </div>
-      </article>"""
-
-    poster_cards = ""
-    for p in POSTERS:
-        name = Path(p["file"]).stem
-        poster_cards += f"""
-      <button class="poster-card reveal" type="button" data-full="{html.escape(p['file'])}" data-title="{html.escape(p['title'])}" aria-label="Perbesar poster {html.escape(p['title'])}">
-        <img src="{html.escape(thumb(p['file']))}" alt="Poster hukum: {html.escape(p['title'])}" width="720" height="1280" loading="lazy" decoding="async">
-        <span class="poster-label">{html.escape(p['title'])}</span>
-      </button>"""
+    entries = "\n".join(article_entry(a, order[a["slug"]]) for a in ARTICLES)
 
     jsonld = {
         "@context": "https://schema.org",
@@ -868,7 +718,7 @@ def build_index() -> str:
                 "@id": f"{BASE}/#website",
                 "url": f"{BASE}/",
                 "name": SITE_NAME,
-                "description": "Blog analisis hukum oleh Chaelvin Bong: hukum perdata, hukum pidana, hak cipta, perlindungan konsumen, dan data pribadi.",
+                "description": "Catatan hukum oleh Chaelvin Bong: hukum perdata, hukum pidana, hak cipta, perlindungan konsumen, dan data pribadi.",
                 "inLanguage": "id-ID",
                 "publisher": {"@id": f"{BASE}/#organization"},
             },
@@ -923,152 +773,50 @@ def build_index() -> str:
     body = f"""
 {header()}
 <main id="main">
-  <section class="hero">
-    <div class="wrap hero-grid">
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Blog hukum independen</p>
-        <h1>Analisa Hukum Bersama <em>Chaelvin Bong</em></h1>
-        <p class="lede">“Hal yang paling bahaya adalah ketika kita mulai membungkam isi kepala kita sendiri.”</p>
-        <p class="hero-sub">Itulah sebabnya saya membuat situs ini: untuk membagikan apa yang ada di kepala saya. Di sini kita membahas Hukum Perdata, Hukum Pidana, beserta analisis hukum secara detail dan mendalam.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#artikel">Mulai membaca {icon('arrow')}</a>
-          <a class="btn btn-ghost" href="#tentang">Kenali penulisnya</a>
-        </div>
-        <div class="stats">{stats_html}</div>
-      </div>
-      <aside class="hero-card">
-        <div class="portrait">
-          <img src="{AUTHOR_IMAGE}" alt="Foto {AUTHOR_NAME}" width="900" height="1352" decoding="async">
-        </div>
-        <div class="hero-card-info">
-          <p class="hero-card-name">{AUTHOR_NAME}</p>
-          <p class="hero-card-role">{AUTHOR_ROLE}</p>
-          <p class="hero-card-org">Hukum Bisnis · Podomoro University</p>
-          <div class="socials compact">{social_links()}</div>
-        </div>
-        <span class="seal" aria-hidden="true">Est.<br>2026</span>
-      </aside>
+  <section class="intro wrap">
+    <p class="kicker">Blog hukum independen</p>
+    <h1>Catatan hukum,<br>tanpa jargon.</h1>
+    <p class="lede">Saya {AUTHOR_NAME}, mahasiswa Hukum Bisnis di Podomoro University. Di sini saya menulis analisis kasus dan isu hukum dengan bahasa yang saya pakai sehari-hari.</p>
+    <p>Tidak ada nasihat hukum dan tidak ada kesimpulan tergesa-gesa. Hanya bacaan yang saya harap bisa membantu kamu memahami persoalan hukum dengan lebih tenang.</p>
+    <p class="intro-quote">“Hal yang paling bahaya adalah ketika kita mulai membungkam isi kepala kita sendiri.”</p>
+    <p class="intro-links"><a href="#tulisan">Tulisan</a><a href="#tentang">Tentang saya</a><a href="/feed.xml">RSS</a></p>
+  </section>
+
+  <section class="section wrap" id="tulisan">
+    <div class="section-head">
+      <h2>Tulisan</h2>
+      <p>{len(ARTICLES)} tulisan</p>
+    </div>
+    <div class="entries">
+      {entries}
     </div>
   </section>
 
-  <div class="ticker" aria-hidden="true">
-    <div class="ticker-track">{ticker_items}{ticker_items}</div>
-  </div>
-
-  <section class="section articles" id="artikel">
-    <div class="wrap">
-      <div class="section-head">
-        <div>
-          <p class="eyebrow">Tulisan</p>
-          <h2>Artikel &amp; analisis hukum</h2>
-          <p class="section-desc">Kasus nyata, dasar hukum yang jelas, dan bahasa yang bisa dipahami siapa saja.</p>
-        </div>
-        <p class="section-count"><strong>{len(ARTICLES)}</strong> artikel</p>
-      </div>
-
-      {featured_card(featured, order[featured["slug"]])}
-
-      <div class="articles-tools">
-        <label class="search" for="searchInput">
-          <span class="search-icon">{icon('search')}</span>
-          <input type="search" id="searchInput" name="q" placeholder="Cari artikel, pasal, atau topik…" autocomplete="off" aria-label="Cari artikel">
-        </label>
-        <div class="chips" role="group" aria-label="Filter kategori">{chips}</div>
-      </div>
-
-      <div class="articles-grid" id="articlesGrid">
-        {''.join(article_card(a, order[a['slug']]) for a in rest)}
-      </div>
-      <p class="empty-state" id="emptyState" hidden>Tidak ada artikel yang cocok. Coba kata kunci atau kategori lain.</p>
-    </div>
-  </section>
-
-  <section class="section videos" id="video">
-    <div class="wrap">
-      <div class="section-head">
-        <div>
-          <p class="eyebrow">Tonton</p>
-          <h2>Video &amp; penjelasan singkat</h2>
-          <p class="section-desc">Isu hukum yang sedang hangat, dibahas dalam format yang lebih ringan.</p>
-        </div>
-        <p class="section-count"><strong>{len(VIDEOS)}</strong> video</p>
-      </div>
-      <div class="videos-grid">
-        {video_cards}
-      </div>
-    </div>
-  </section>
-
-  <section class="section posters" id="poster">
-    <div class="wrap">
-      <div class="section-head">
-        <div>
-          <p class="eyebrow">Galeri</p>
-          <h2>Poster hukum</h2>
-          <p class="section-desc">Ringkasan visual dari isu-isu hukum yang pernah saya bahas.</p>
-        </div>
-        <p class="section-count"><strong>{len(POSTERS)}</strong> poster</p>
-      </div>
-      <div class="posters-grid">
-        {poster_cards}
-      </div>
-    </div>
-  </section>
-
-  <section class="section about" id="tentang">
-    <div class="wrap about-grid">
-      <div class="about-portrait">
+  <section class="section wrap about" id="tentang">
+    <div class="about-grid">
+      <div class="about-photo">
         <img src="{AUTHOR_IMAGE}" alt="Foto {AUTHOR_NAME}" width="900" height="1352" loading="lazy" decoding="async">
       </div>
-      <div class="about-copy">
-        <p class="eyebrow">Tentang penulis</p>
-        <h2>Chaelvin Bong</h2>
-        <p>Nama saya Chaelvin Bong dan saya adalah lulusan SMKS Ananda Kota Bekasi dengan jurusan TKJ, tapi sekarang saya berganti fokus ke jurusan Hukum Bisnis di Podomoro University.</p>
-        <p>Dengan background saya sebagai orang IT, sekarang saya bisa membuat situs ini untuk membagikan Artikel Analisa Hukum saya yang juga menjadi kesenangan pribadi bagi saya sendiri dan mungkin juga bisa menjadi edukasi untuk kalian.</p>
-        <ul class="focus-list">
-          <li>Hukum Bisnis</li>
-          <li>Hak Cipta &amp; Industri Kreatif</li>
-          <li>Perlindungan Konsumen</li>
-          <li>Perlindungan Data Pribadi</li>
-        </ul>
-        <div class="socials">{social_links()}</div>
+      <div class="about-text">
+        <h2>Tentang saya</h2>
+        <p>Nama saya {AUTHOR_NAME}. Saya lulusan SMKS Ananda Kota Bekasi jurusan TKJ, dan sekarang menempuh Hukum Bisnis di Podomoro University.</p>
+        <p>Latar belakang IT membuat saya terbiasa membongkar sistem. Sekarang kebiasaan itu saya pakai untuk membaca peraturan, putusan, dan kasus hukum.</p>
+        <p>Yang paling sering saya tulis: hukum bisnis, hak cipta, perlindungan konsumen, dan perlindungan data pribadi.</p>
+        <p class="about-links"><a href="{SOCIALS['instagram'][1]}" target="_blank" rel="noopener me">Instagram</a><a href="{SOCIALS['tiktok'][1]}" target="_blank" rel="noopener me">TikTok</a><a href="{SOCIALS['linkedin'][1]}" target="_blank" rel="noopener me">LinkedIn</a></p>
       </div>
     </div>
   </section>
 
-  <section class="section support">
-    <div class="wrap support-card">
-      <div>
-        <p class="eyebrow">Dukung</p>
-        <h2>Bantu tulisan ini tetap gratis</h2>
-        <p>Setiap dukungan membantu saya terus menulis analisis hukum yang mendalam, gratis, dan bisa diakses siapa saja.</p>
-      </div>
-      <a class="btn btn-primary" href="{SUPPORT_URL}" target="_blank" rel="noopener">Dukung lewat Sociabuzz {icon('arrow')}</a>
-    </div>
+  <section class="section wrap support">
+    <p>Kalau tulisan di sini berguna, kamu bisa <a href="{SUPPORT_URL}" target="_blank" rel="noopener">mendukung saya di Sociabuzz</a>. Tidak wajib—membaca saja sudah cukup.</p>
   </section>
 </main>
 {footer()}
-
-<div class="lightbox" id="lightbox" hidden>
-  <div class="lightbox-backdrop" data-close></div>
-  <div class="lightbox-inner" role="dialog" aria-modal="true" aria-label="Pratinjau poster">
-    <button class="lightbox-close" type="button" data-close aria-label="Tutup pratinjau">{icon('close')}</button>
-    <img id="lightboxImg" alt="" hidden>
-    <p id="lightboxCaption"></p>
-  </div>
-</div>
-<div class="video-modal" id="videoModal" hidden>
-  <div class="video-backdrop" data-close-video></div>
-  <div class="video-dialog" role="dialog" aria-modal="true" aria-label="Pemutar video">
-    <button class="lightbox-close" type="button" data-close-video aria-label="Tutup video">{icon('close')}</button>
-    <video id="videoPlayer" controls playsinline preload="none"></video>
-  </div>
-</div>
 """
 
     return page(
-        title="Chaelvin Legally — Analisa Hukum, Pidana & Perdata oleh Chaelvin Bong",
-        description="Blog analisis hukum Chaelvin Bong: membahas hukum perdata, hukum pidana, hak cipta, perlindungan konsumen, dan data pribadi dengan bahasa yang jernih.",
+        title="Chaelvin Legally — Catatan Hukum oleh Chaelvin Bong",
+        description="Catatan hukum Chaelvin Bong, mahasiswa Hukum Bisnis di Podomoro University: analisis kasus pidana, perdata, hak cipta, perlindungan konsumen, dan data pribadi.",
         url=f"{BASE}/",
         body=body,
         jsonld=jsonld,
@@ -1103,34 +851,22 @@ def build_article(a: dict) -> str:
     url = article_url(a)
     related = related_for(a)
 
-    toc_html = "".join(
+    toc_links = "".join(
         f'<a class="toc-link toc-l{level}" href="#{sid}">'
-        f'{html.escape(label if len(label) <= 58 else label[:57].rstrip() + "…")}</a>'
+        f'{html.escape(label if len(label) <= 48 else label[:47].rstrip() + "…")}</a>'
         for level, sid, label in toc
         if level <= 4
     )
 
+    title_for_citation = a["title"].rstrip()
+    if not title_for_citation.endswith((".", "?", "!")):
+        title_for_citation += "."
     citation = (
         f'{AUTHOR_NAME}. ({dt.date.fromisoformat(a["date"]).year}). '
-        f'{a["title"]}. {SITE_NAME}. {url}'
+        f'{title_for_citation} {SITE_NAME}. {url}'
     )
 
-    related_cards = "".join(
-        f"""
-      <article class="card compact">
-        <a class="card-link" href="/artikel/{b['slug']}.html">
-          <div class="card-media">
-            <img src="{cover(b)}" alt="Ilustrasi artikel {html.escape(b['card_title'])}" width="1200" height="630" loading="lazy" decoding="async">
-            <span class="card-cat">{html.escape(b['category'])}</span>
-          </div>
-          <div class="card-body">
-            <h3 class="card-title">{html.escape(b['card_title'])}</h3>
-            <div class="card-meta"><time datetime="{b['date']}">{short_date(b['date'])}</time><span class="card-arrow" aria-hidden="true">{icon('arrow')}</span></div>
-          </div>
-        </a>
-      </article>"""
-        for b in related
-    )
+    related_list = "".join(related_entry(b) for b in related)
 
     jsonld = {
         "@context": "https://schema.org",
@@ -1163,7 +899,7 @@ def build_article(a: dict) -> str:
                 "@id": f"{url}#breadcrumb",
                 "itemListElement": [
                     {"@type": "ListItem", "position": 1, "name": "Beranda", "item": f"{BASE}/"},
-                    {"@type": "ListItem", "position": 2, "name": "Artikel", "item": f"{BASE}/#artikel"},
+                    {"@type": "ListItem", "position": 2, "name": "Tulisan", "item": f"{BASE}/#tulisan"},
                     {"@type": "ListItem", "position": 3, "name": a["card_title"]},
                 ],
             },
@@ -1200,96 +936,77 @@ def build_article(a: dict) -> str:
     }
 
     summary_items = "".join(f"<li>{html.escape(s)}</li>" for s in a["summary"])
-    share_text = html.escape(a["card_title"])
-    share_url = url
+    share_text = quote(a["card_title"], safe="")
+    share_url = quote(url, safe="")
 
     body = f"""
 {header()}
 <main id="main" class="article-page">
-  <div class="wrap article-breadcrumb">
-    <nav aria-label="Breadcrumb">
-      <ol>
-        <li><a href="/">Beranda</a></li>
-        <li><a href="/#artikel">Artikel</a></li>
-        <li aria-current="page">{html.escape(a['category'])}</li>
-      </ol>
+  <div class="wrap article-top">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Beranda</a><span aria-hidden="true">/</span>
+      <a href="/#tulisan">Tulisan</a><span aria-hidden="true">/</span>
+      <span aria-current="page">{html.escape(a['category'])}</span>
     </nav>
   </div>
 
   <header class="article-header wrap">
-    <a class="pill" href="/#artikel">{html.escape(a['category'])}</a>
+    <p class="article-kicker">{html.escape(a['category'])} · <time datetime="{a['date']}">{short_date(a['date'])}</time></p>
     <h1>{html.escape(a['title'])}</h1>
     <p class="article-dek">{html.escape(a['excerpt'])}</p>
     <div class="article-byline">
-      <img class="byline-avatar" src="{AUTHOR_IMAGE}" alt="" width="44" height="44" loading="lazy" decoding="async">
-      <div>
-        <span class="byline-name">{AUTHOR_NAME}</span>
-        <span class="byline-meta">
-          <time datetime="{a['date']}">{id_date(a['date'])}</time>
-          <span aria-hidden="true">·</span>
-          <span>{minutes} menit baca</span>
-          <span aria-hidden="true">·</span>
-          <span>{wc} kata</span>
-        </span>
-      </div>
+      <img class="byline-avatar" src="{AUTHOR_IMAGE}" alt="" width="40" height="40" loading="lazy" decoding="async">
+      <p class="byline-text">Oleh <strong>{AUTHOR_NAME}</strong> <span aria-hidden="true">·</span> {minutes} menit baca <span aria-hidden="true">·</span> {wc} kata</p>
       <div class="share" aria-label="Bagikan artikel">
-        <a class="share-btn" href="https://wa.me/?text={share_text}%20{html.escape(share_url)}" target="_blank" rel="noopener" aria-label="Bagikan ke WhatsApp">{icon('whatsapp')}</a>
-        <a class="share-btn" href="https://twitter.com/intent/tweet?text={share_text}&amp;url={html.escape(share_url)}" target="_blank" rel="noopener" aria-label="Bagikan ke X">{icon('x')}</a>
-        <button class="share-btn" type="button" data-copy="{html.escape(share_url)}" aria-label="Salin tautan">{icon('link')}</button>
+        <a class="share-btn" href="https://wa.me/?text={share_text}%20{share_url}" target="_blank" rel="noopener" aria-label="Bagikan ke WhatsApp">{icon('whatsapp')}</a>
+        <a class="share-btn" href="https://twitter.com/intent/tweet?text={share_text}&amp;url={share_url}" target="_blank" rel="noopener" aria-label="Bagikan ke X">{icon('x')}</a>
+        <button class="share-btn" type="button" data-copy="{url}" aria-label="Salin tautan">{icon('link')}</button>
       </div>
     </div>
   </header>
 
-  <figure class="article-cover wrap">
-    <img src="{cover(a)}" alt="Ilustrasi artikel {html.escape(a['card_title'])}" width="1200" height="630" decoding="async">
-  </figure>
-
   <div class="wrap article-layout">
     <aside class="article-aside">
       <nav class="toc" aria-label="Daftar isi">
-        <p class="toc-title">Daftar isi</p>
-        {toc_html}
+        <p class="toc-title">Isi tulisan</p>
+        {toc_links}
       </nav>
     </aside>
 
     <article class="prose">
+      <details class="toc-mobile">
+        <summary>Daftar isi</summary>
+        <nav class="toc" aria-label="Daftar isi">{toc_links}</nav>
+      </details>
+
       <div class="summary-box">
-        <p class="summary-title">{icon('quote')} Ringkasan</p>
+        <p class="summary-title">Ringkasan</p>
         <ul>{summary_items}</ul>
       </div>
 
       {content}
 
       <div class="citation-box">
-        <p class="citation-title">Cara mengutip artikel ini</p>
+        <p class="citation-title">Cara mengutip tulisan ini</p>
         <p class="citation-text" id="citationText">{html.escape(citation)}</p>
-        <button class="btn btn-ghost btn-small" type="button" data-copy="{html.escape(citation)}">Salin sitasi {icon('link')}</button>
+        <button class="btn-small" type="button" data-copy="{html.escape(citation)}">Salin sitasi</button>
       </div>
 
       <div class="author-box">
-        <img src="{AUTHOR_IMAGE}" alt="Foto {AUTHOR_NAME}" width="64" height="64" loading="lazy" decoding="async">
+        <img src="{AUTHOR_IMAGE}" alt="Foto {AUTHOR_NAME}" width="56" height="56" loading="lazy" decoding="async">
         <div>
-          <p class="eyebrow">Penulis</p>
-          <h2>{AUTHOR_NAME}</h2>
-          <p>Mahasiswa Hukum Bisnis di Podomoro University. Menulis analisis hukum tentang pidana, perdata, hak cipta, dan perlindungan konsumen.</p>
-          <div class="socials compact">{social_links()}</div>
+          <p class="author-name">{AUTHOR_NAME}</p>
+          <p class="author-bio">Mahasiswa Hukum Bisnis di Podomoro University. Menulis tentang pidana, perdata, hak cipta, dan perlindungan konsumen.</p>
         </div>
       </div>
 
-      <div class="article-tags" aria-label="Tag artikel">
-        {''.join(f'<a class="tag" href="/#artikel">#{html.escape(t)}</a>' for t in a['tags'])}
-      </div>
+      <p class="article-tags">{' '.join(f'<a href="/#tulisan">#{html.escape(t)}</a>' for t in a['tags'])}</p>
     </article>
   </div>
 
-  <section class="section related">
-    <div class="wrap">
-      <div class="section-head">
-        <div><p class="eyebrow">Lanjut baca</p><h2>Artikel terkait</h2></div>
-        <a class="text-link" href="/#artikel">Semua artikel {icon('arrow')}</a>
-      </div>
-      <div class="articles-grid related-grid">{related_cards}</div>
-    </div>
+  <section class="related wrap">
+    <h2>Baca juga</h2>
+    <ul class="related-list">{related_list}</ul>
   </section>
 </main>
 {footer()}
@@ -1408,7 +1125,7 @@ def build_llms() -> str:
         "",
         "## Halaman utama",
         "",
-        f"- [Beranda]({BASE}/): daftar artikel, video, poster, dan profil penulis.",
+        f"- [Beranda]({BASE}/): daftar tulisan dan profil penulis.",
         "",
         "## Topik",
         "",
@@ -1519,8 +1236,8 @@ def build_manifest() -> str:
             "description": "Blog analisis hukum oleh Chaelvin Bong.",
             "start_url": "/",
             "display": "standalone",
-            "background_color": "#0c0d0b",
-            "theme_color": "#0c0d0b",
+            "background_color": "#f5f1e8",
+            "theme_color": "#f5f1e8",
             "lang": "id",
             "icons": [
                 {"src": "/assets/img/favicon-192.png", "sizes": "192x192", "type": "image/png"},
@@ -1536,13 +1253,10 @@ def build_404() -> str:
     body = f"""
 {header()}
 <main id="main" class="error-page wrap">
-  <p class="eyebrow">404</p>
+  <p class="kicker">404</p>
   <h1>Halaman ini tidak ditemukan.</h1>
-  <p>Tautannya mungkin sudah berubah atau salah ketik. Silakan kembali ke beranda, atau langsung pilih artikel yang ingin dibaca.</p>
-  <div class="hero-actions">
-    <a class="btn btn-primary" href="/">Kembali ke beranda {icon('arrow')}</a>
-    <a class="btn btn-ghost" href="/#artikel">Lihat semua artikel</a>
-  </div>
+  <p>Tautannya mungkin sudah berubah atau salah ketik. Silakan kembali ke beranda, atau langsung pilih tulisan yang ingin dibaca.</p>
+  <p class="error-links"><a href="/">Kembali ke beranda</a><a href="/#tulisan">Lihat semua tulisan</a></p>
 </main>
 {footer()}
 """

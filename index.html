@@ -1,28 +1,30 @@
 <!doctype html>
-<html lang="id">
+<html lang="id" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chaelvin Legally — Analisa Hukum, Pidana &amp; Perdata oleh Chaelvin Bong</title>
-<meta name="description" content="Blog analisis hukum Chaelvin Bong: membahas hukum perdata, hukum pidana, hak cipta, perlindungan konsumen, dan data pribadi dengan bahasa yang jernih.">
+<title>Chaelvin Legally — Catatan Hukum oleh Chaelvin Bong</title>
+<meta name="description" content="Catatan hukum Chaelvin Bong, mahasiswa Hukum Bisnis di Podomoro University: analisis kasus pidana, perdata, hak cipta, perlindungan konsumen, dan data pribadi.">
 <link rel="canonical" href="https://chaelvinlegally.web.id/">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <meta name="author" content="Chaelvin Bong">
-<meta name="theme-color" content="#0c0d0b" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#f7f4ec" media="(prefers-color-scheme: light)">
+<meta name="google-adsense-account" content="ca-pub-6367812763942110">
+<meta name="theme-color" content="#171512" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f5f1e8" media="(prefers-color-scheme: light)">
+<meta name="color-scheme" content="light dark">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Chaelvin Legally">
 <meta property="og:locale" content="id_ID">
-<meta property="og:title" content="Chaelvin Legally — Analisa Hukum, Pidana &amp; Perdata oleh Chaelvin Bong">
-<meta property="og:description" content="Blog analisis hukum Chaelvin Bong: membahas hukum perdata, hukum pidana, hak cipta, perlindungan konsumen, dan data pribadi dengan bahasa yang jernih.">
+<meta property="og:title" content="Chaelvin Legally — Catatan Hukum oleh Chaelvin Bong">
+<meta property="og:description" content="Catatan hukum Chaelvin Bong, mahasiswa Hukum Bisnis di Podomoro University: analisis kasus pidana, perdata, hak cipta, perlindungan konsumen, dan data pribadi.">
 <meta property="og:url" content="https://chaelvinlegally.web.id/">
 <meta property="og:image" content="https://chaelvinlegally.web.id/assets/og/home.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Chaelvin Legally — Analisa Hukum, Pidana &amp; Perdata oleh Chaelvin Bong">
+<meta property="og:image:alt" content="Chaelvin Legally — Catatan Hukum oleh Chaelvin Bong">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Chaelvin Legally — Analisa Hukum, Pidana &amp; Perdata oleh Chaelvin Bong">
-<meta name="twitter:description" content="Blog analisis hukum Chaelvin Bong: membahas hukum perdata, hukum pidana, hak cipta, perlindungan konsumen, dan data pribadi dengan bahasa yang jernih.">
+<meta name="twitter:title" content="Chaelvin Legally — Catatan Hukum oleh Chaelvin Bong">
+<meta name="twitter:description" content="Catatan hukum Chaelvin Bong, mahasiswa Hukum Bisnis di Podomoro University: analisis kasus pidana, perdata, hak cipta, perlindungan konsumen, dan data pribadi.">
 <meta name="twitter:image" content="https://chaelvinlegally.web.id/assets/og/home.jpg">
 <link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="/assets/img/favicon-192.png" sizes="192x192" type="image/png">
@@ -33,11 +35,18 @@
 <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2V7ZRGVD97"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2V7ZRGVD97');
+</script>
 <script>
   (function () {
     try {
       var t = localStorage.getItem('cl-theme');
-      if (!t) t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      if (!t) t = 'light';
       document.documentElement.dataset.theme = t;
     } catch (e) {}
   })();
@@ -51,7 +60,7 @@
       "@id": "https://chaelvinlegally.web.id/#website",
       "url": "https://chaelvinlegally.web.id/",
       "name": "Chaelvin Legally",
-      "description": "Blog analisis hukum oleh Chaelvin Bong: hukum perdata, hukum pidana, hak cipta, perlindungan konsumen, dan data pribadi.",
+      "description": "Catatan hukum oleh Chaelvin Bong: hukum perdata, hukum pidana, hak cipta, perlindungan konsumen, dan data pribadi.",
       "inLanguage": "id-ID",
       "publisher": {
         "@id": "https://chaelvinlegally.web.id/#organization"
@@ -177,15 +186,13 @@
 <header class="site-header" id="siteHeader">
   <div class="wrap header-inner">
     <a class="brand" href="/" aria-label="Chaelvin Legally — beranda">
-      <span class="brand-mark" aria-hidden="true">CB</span>
-      <span class="brand-text">Chaelvin <em>Legally</em></span>
+      <span class="brand-name">Chaelvin Bong</span>
+      <span class="brand-sub">Catatan hukum</span>
     </a>
     <nav class="nav" id="nav" aria-label="Navigasi utama">
-      <a href="/#artikel">Artikel</a>
-      <a href="/#video">Video</a>
-      <a href="/#poster">Poster</a>
+      <a href="/#tulisan">Tulisan</a>
       <a href="/#tentang">Tentang</a>
-      <a class="nav-cta" href="https://sociabuzz.com/chaelvinnn/tribe" target="_blank" rel="noopener">Dukung saya <svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a href="https://sociabuzz.com/chaelvinnn/tribe" target="_blank" rel="noopener">Dukung</a>
     </nav>
     <div class="header-tools">
       <button class="icon-btn" id="themeToggle" type="button" aria-label="Ganti tema terang/gelap" title="Ganti tema">
@@ -200,365 +207,113 @@
   </div>
 </header>
 <main id="main">
-  <section class="hero">
-    <div class="wrap hero-grid">
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Blog hukum independen</p>
-        <h1>Analisa Hukum Bersama <em>Chaelvin Bong</em></h1>
-        <p class="lede">“Hal yang paling bahaya adalah ketika kita mulai membungkam isi kepala kita sendiri.”</p>
-        <p class="hero-sub">Itulah sebabnya saya membuat situs ini: untuk membagikan apa yang ada di kepala saya. Di sini kita membahas Hukum Perdata, Hukum Pidana, beserta analisis hukum secara detail dan mendalam.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#artikel">Mulai membaca <svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-          <a class="btn btn-ghost" href="#tentang">Kenali penulisnya</a>
-        </div>
-        <div class="stats"><div class="stat"><strong>6</strong><span>Artikel</span></div><div class="stat"><strong>8</strong><span>Video</span></div><div class="stat"><strong>8</strong><span>Poster</span></div></div>
-      </div>
-      <aside class="hero-card">
-        <div class="portrait">
-          <img src="/assets/img/profile-800.webp" alt="Foto Chaelvin Bong" width="900" height="1352" decoding="async">
-        </div>
-        <div class="hero-card-info">
-          <p class="hero-card-name">Chaelvin Bong</p>
-          <p class="hero-card-role">Law Student & Legal Writer</p>
-          <p class="hero-card-org">Hukum Bisnis · Podomoro University</p>
-          <div class="socials compact"><a class="social " href="https://www.instagram.com/yesitsvin_/" target="_blank" rel="noopener me" aria-label="Instagram — @yesitsvin_"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor" stroke="none"/></svg><span>Instagram</span></a><a class="social " href="https://www.tiktok.com/@chaelvin_bong" target="_blank" rel="noopener me" aria-label="TikTok — @chaelvin_bong"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M15 4v9.5a4.5 4.5 0 1 1-4-4.47"/><path d="M15 4c.4 2.3 1.9 3.8 4.5 4"/></svg><span>TikTok</span></a><a class="social " href="https://www.linkedin.com/in/chaelvin-bong-a5a801290/" target="_blank" rel="noopener me" aria-label="LinkedIn — Chaelvin Bong"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4"/></svg><span>LinkedIn</span></a></div>
-        </div>
-        <span class="seal" aria-hidden="true">Est.<br>2026</span>
-      </aside>
-    </div>
+  <section class="intro wrap">
+    <p class="kicker">Blog hukum independen</p>
+    <h1>Catatan hukum,<br>tanpa jargon.</h1>
+    <p class="lede">Saya Chaelvin Bong, mahasiswa Hukum Bisnis di Podomoro University. Di sini saya menulis analisis kasus dan isu hukum dengan bahasa yang saya pakai sehari-hari.</p>
+    <p>Tidak ada nasihat hukum dan tidak ada kesimpulan tergesa-gesa. Hanya bacaan yang saya harap bisa membantu kamu memahami persoalan hukum dengan lebih tenang.</p>
+    <p class="intro-quote">“Hal yang paling bahaya adalah ketika kita mulai membungkam isi kepala kita sendiri.”</p>
+    <p class="intro-links"><a href="#tulisan">Tulisan</a><a href="#tentang">Tentang saya</a><a href="/feed.xml">RSS</a></p>
   </section>
 
-  <div class="ticker" aria-hidden="true">
-    <div class="ticker-track"><span>Hukum Pidana</span><i aria-hidden="true">✦</i><span>Hukum Perdata</span><i aria-hidden="true">✦</i><span>Hak Cipta</span><i aria-hidden="true">✦</i><span>Perlindungan Konsumen</span><i aria-hidden="true">✦</i><span>Data Pribadi</span><i aria-hidden="true">✦</i><span>Hukum Bisnis</span><i aria-hidden="true">✦</i><span>Analisis Kasus</span><i aria-hidden="true">✦</i><span>Hukum Pidana</span><i aria-hidden="true">✦</i><span>Hukum Perdata</span><i aria-hidden="true">✦</i><span>Hak Cipta</span><i aria-hidden="true">✦</i><span>Perlindungan Konsumen</span><i aria-hidden="true">✦</i><span>Data Pribadi</span><i aria-hidden="true">✦</i><span>Hukum Bisnis</span><i aria-hidden="true">✦</i><span>Analisis Kasus</span><i aria-hidden="true">✦</i></div>
-  </div>
-
-  <section class="section articles" id="artikel">
-    <div class="wrap">
-      <div class="section-head">
-        <div>
-          <p class="eyebrow">Tulisan</p>
-          <h2>Artikel &amp; analisis hukum</h2>
-          <p class="section-desc">Kasus nyata, dasar hukum yang jelas, dan bahasa yang bisa dipahami siapa saja.</p>
-        </div>
-        <p class="section-count"><strong>6</strong> artikel</p>
-      </div>
-
+  <section class="section wrap" id="tulisan">
+    <div class="section-head">
+      <h2>Tulisan</h2>
+      <p>6 tulisan</p>
+    </div>
+    <div class="entries">
       
-<article class="featured reveal">
-  <a class="featured-link" href="/artikel/tanggung-jawab-parkiran-sekolah-swasta.html">
-    <div class="featured-media">
-      <img src="/assets/img/cover-tanggung-jawab-parkiran-sekolah-swasta.webp" alt="Ilustrasi artikel Kehilangan di Parkiran Sekolah: Siapa yang Wajib Bertanggung Jawab?" width="1200" height="630" decoding="async">
-      <span class="featured-badge">Artikel terbaru</span>
-    </div>
-    <div class="featured-body">
-      <span class="eyebrow">Perlindungan Konsumen</span>
-      <h3>Kehilangan di Parkiran Sekolah: Siapa yang Wajib Bertanggung Jawab?</h3>
-      <p>Banyak sekolah memasang papan “kehilangan bukan tanggung jawab sekolah”. Bagaimana sebenarnya kedudukan hukum klausula itu?</p>
-      <div class="featured-meta">
-        <time datetime="2026-08-11">11 Agustus 2026</time>
-        <span aria-hidden="true">·</span>
-        <span>4 menit baca</span>
-      </div>
-      <span class="text-link">Baca analisisnya <svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-    </div>
-  </a>
+<article class="entry">
+  <div class="entry-meta">
+    <time datetime="2026-08-11">11 Agustus 2026</time>
+    <span>Perlindungan Konsumen</span>
+  </div>
+  <div class="entry-main">
+    <h3 class="entry-title"><a href="/artikel/tanggung-jawab-parkiran-sekolah-swasta.html">Kehilangan di Parkiran Sekolah: Siapa yang Wajib Bertanggung Jawab?</a></h3>
+    <p class="entry-excerpt">Banyak sekolah memasang papan “kehilangan bukan tanggung jawab sekolah”. Bagaimana sebenarnya kedudukan hukum klausula itu?</p>
+    <p class="entry-foot"><span>4 menit baca</span><a href="/artikel/tanggung-jawab-parkiran-sekolah-swasta.html" aria-label="Baca Kehilangan di Parkiran Sekolah: Siapa yang Wajib Bertanggung Jawab?">Baca tulisan <span aria-hidden="true">→</span></a></p>
+  </div>
 </article>
 
-      <div class="articles-tools">
-        <label class="search" for="searchInput">
-          <span class="search-icon"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span>
-          <input type="search" id="searchInput" name="q" placeholder="Cari artikel, pasal, atau topik…" autocomplete="off" aria-label="Cari artikel">
-        </label>
-        <div class="chips" role="group" aria-label="Filter kategori"><button class="chip is-active" type="button" data-filter="Semua">Semua</button><button class="chip" type="button" data-filter="Hak Cipta">Hak Cipta</button><button class="chip" type="button" data-filter="Hukum Pidana">Hukum Pidana</button><button class="chip" type="button" data-filter="Hukum Perdata">Hukum Perdata</button><button class="chip" type="button" data-filter="Data Pribadi">Data Pribadi</button><button class="chip" type="button" data-filter="Perlindungan Konsumen">Perlindungan Konsumen</button></div>
-      </div>
+<article class="entry">
+  <div class="entry-meta">
+    <time datetime="2026-08-09">9 Agustus 2026</time>
+    <span>Perlindungan Konsumen</span>
+  </div>
+  <div class="entry-main">
+    <h3 class="entry-title"><a href="/artikel/promo-terbatas-perlindungan-konsumen.html">Promo Harga Khusus di E-Commerce: Kapan Termasuk Pelanggaran?</a></h3>
+    <p class="entry-excerpt">Diskon terbatas sah selama benar-benar dilaksanakan. Persoalannya muncul ketika promosi hanya dipakai untuk memancing pembeli.</p>
+    <p class="entry-foot"><span>4 menit baca</span><a href="/artikel/promo-terbatas-perlindungan-konsumen.html" aria-label="Baca Promo Harga Khusus di E-Commerce: Kapan Termasuk Pelanggaran?">Baca tulisan <span aria-hidden="true">→</span></a></p>
+  </div>
+</article>
 
-      <div class="articles-grid" id="articlesGrid">
-        
-<article class="card " data-category="Perlindungan Konsumen">
-  <a class="card-link" href="/artikel/promo-terbatas-perlindungan-konsumen.html">
-    <div class="card-media">
-      <img src="/assets/img/cover-promo-terbatas-perlindungan-konsumen.webp" alt="Ilustrasi artikel Promo Harga Khusus di E-Commerce: Kapan Termasuk Pelanggaran?" width="1200" height="630" loading="lazy" decoding="async">
-      <span class="card-cat">Perlindungan Konsumen</span>
-    </div>
-    <div class="card-body">
-      <h3 class="card-title">Promo Harga Khusus di E-Commerce: Kapan Termasuk Pelanggaran?</h3>
-      <p class="card-excerpt">Diskon terbatas sah selama benar-benar dilaksanakan. Persoalannya muncul ketika promosi hanya dipakai untuk memancing pembeli.</p>
-      <div class="card-meta">
-        <time datetime="2026-08-09">9 Agustus 2026</time>
-        <span aria-hidden="true">·</span>
-        <span>4 menit baca</span>
-        <span class="card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-      </div>
-    </div>
-  </a>
+<article class="entry">
+  <div class="entry-meta">
+    <time datetime="2026-07-13">13 Juli 2026</time>
+    <span>Data Pribadi</span>
+  </div>
+  <div class="entry-main">
+    <h3 class="entry-title"><a href="/artikel/kebocoran-data-pendidikan.html">Kebocoran Data Pendidikan dan UU Perlindungan Data Pribadi</a></h3>
+    <p class="entry-excerpt">Nilai, nama, kelas, dan angkatan terlihat sepele. Kombinasinya tetap data pribadi yang bisa disalahgunakan untuk penipuan.</p>
+    <p class="entry-foot"><span>4 menit baca</span><a href="/artikel/kebocoran-data-pendidikan.html" aria-label="Baca Kebocoran Data Pendidikan dan UU Perlindungan Data Pribadi">Baca tulisan <span aria-hidden="true">→</span></a></p>
+  </div>
 </article>
-<article class="card " data-category="Data Pribadi">
-  <a class="card-link" href="/artikel/kebocoran-data-pendidikan.html">
-    <div class="card-media">
-      <img src="/assets/img/cover-kebocoran-data-pendidikan.webp" alt="Ilustrasi artikel Kebocoran Data Pendidikan dan UU Perlindungan Data Pribadi" width="1200" height="630" loading="lazy" decoding="async">
-      <span class="card-cat">Data Pribadi</span>
-    </div>
-    <div class="card-body">
-      <h3 class="card-title">Kebocoran Data Pendidikan dan UU Perlindungan Data Pribadi</h3>
-      <p class="card-excerpt">Nilai, nama, kelas, dan angkatan terlihat sepele. Kombinasinya tetap data pribadi yang bisa disalahgunakan untuk penipuan.</p>
-      <div class="card-meta">
-        <time datetime="2026-07-13">13 Juli 2026</time>
-        <span aria-hidden="true">·</span>
-        <span>4 menit baca</span>
-        <span class="card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-      </div>
-    </div>
-  </a>
+
+<article class="entry">
+  <div class="entry-meta">
+    <time datetime="2026-05-05">5 Mei 2026</time>
+    <span>Hukum Perdata</span>
+  </div>
+  <div class="entry-main">
+    <h3 class="entry-title"><a href="/artikel/kecelakaan-kai-green-sm-bekasi-timur.html">Kecelakaan KAI dan Taksi Listrik Green SM: Siapa yang Berbenah?</a></h3>
+    <p class="entry-excerpt">Taksi mogok di perlintasan, tiga kereta terlibat. Analisis ini membedah tanggung jawab pengemudi, perusahaan, dan pemerintah.</p>
+    <p class="entry-foot"><span>7 menit baca</span><a href="/artikel/kecelakaan-kai-green-sm-bekasi-timur.html" aria-label="Baca Kecelakaan KAI dan Taksi Listrik Green SM: Siapa yang Berbenah?">Baca tulisan <span aria-hidden="true">→</span></a></p>
+  </div>
 </article>
-<article class="card " data-category="Hukum Perdata">
-  <a class="card-link" href="/artikel/kecelakaan-kai-green-sm-bekasi-timur.html">
-    <div class="card-media">
-      <img src="/assets/img/cover-kecelakaan-kai-green-sm-bekasi-timur.webp" alt="Ilustrasi artikel Kecelakaan KAI dan Taksi Listrik Green SM: Siapa yang Berbenah?" width="1200" height="630" loading="lazy" decoding="async">
-      <span class="card-cat">Hukum Perdata</span>
-    </div>
-    <div class="card-body">
-      <h3 class="card-title">Kecelakaan KAI dan Taksi Listrik Green SM: Siapa yang Berbenah?</h3>
-      <p class="card-excerpt">Taksi mogok di perlintasan, tiga kereta terlibat. Analisis ini membedah tanggung jawab pengemudi, perusahaan, dan pemerintah.</p>
-      <div class="card-meta">
-        <time datetime="2026-05-05">5 Mei 2026</time>
-        <span aria-hidden="true">·</span>
-        <span>7 menit baca</span>
-        <span class="card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-      </div>
-    </div>
-  </a>
+
+<article class="entry">
+  <div class="entry-meta">
+    <time datetime="2026-04-30">30 April 2026</time>
+    <span>Hukum Pidana</span>
+  </div>
+  <div class="entry-main">
+    <h3 class="entry-title"><a href="/artikel/kekerasan-anak-daycare-little-aresha-jogja.html">Kekerasan Anak di Daycare Little Aresha Jogja: Kelalaian Berlapis</a></h3>
+    <p class="entry-excerpt">Daycare beroperasi tanpa izin, pengawasan pemerintah absen, dan anak-anak menjadi korban. Hukum apa yang seharusnya bekerja?</p>
+    <p class="entry-foot"><span>6 menit baca</span><a href="/artikel/kekerasan-anak-daycare-little-aresha-jogja.html" aria-label="Baca Kekerasan Anak di Daycare Little Aresha Jogja: Kelalaian Berlapis">Baca tulisan <span aria-hidden="true">→</span></a></p>
+  </div>
 </article>
-<article class="card " data-category="Hukum Pidana">
-  <a class="card-link" href="/artikel/kekerasan-anak-daycare-little-aresha-jogja.html">
-    <div class="card-media">
-      <img src="/assets/img/cover-kekerasan-anak-daycare-little-aresha-jogja.webp" alt="Ilustrasi artikel Kekerasan Anak di Daycare Little Aresha Jogja: Kelalaian Berlapis" width="1200" height="630" loading="lazy" decoding="async">
-      <span class="card-cat">Hukum Pidana</span>
-    </div>
-    <div class="card-body">
-      <h3 class="card-title">Kekerasan Anak di Daycare Little Aresha Jogja: Kelalaian Berlapis</h3>
-      <p class="card-excerpt">Daycare beroperasi tanpa izin, pengawasan pemerintah absen, dan anak-anak menjadi korban. Hukum apa yang seharusnya bekerja?</p>
-      <div class="card-meta">
-        <time datetime="2026-04-30">30 April 2026</time>
-        <span aria-hidden="true">·</span>
-        <span>6 menit baca</span>
-        <span class="card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-      </div>
-    </div>
-  </a>
+
+<article class="entry">
+  <div class="entry-meta">
+    <time datetime="2026-03-23">23 Maret 2026</time>
+    <span>Hak Cipta</span>
+  </div>
+  <div class="entry-main">
+    <h3 class="entry-title"><a href="/artikel/pembajakan-byon-combat-showbiz-vol-5.html">Pembajakan Siaran Byon Combat Vol 5: Hak Cipta di Era Digital</a></h3>
+    <p class="entry-excerpt">Siaran ulang ilegal di TikTok, kerugian promotor, dan penyelesaian restorative justice senilai Rp1 miliar. Apa kata UU Hak Cipta?</p>
+    <p class="entry-foot"><span>7 menit baca</span><a href="/artikel/pembajakan-byon-combat-showbiz-vol-5.html" aria-label="Baca Pembajakan Siaran Byon Combat Vol 5: Hak Cipta di Era Digital">Baca tulisan <span aria-hidden="true">→</span></a></p>
+  </div>
 </article>
-<article class="card " data-category="Hak Cipta">
-  <a class="card-link" href="/artikel/pembajakan-byon-combat-showbiz-vol-5.html">
-    <div class="card-media">
-      <img src="/assets/img/cover-pembajakan-byon-combat-showbiz-vol-5.webp" alt="Ilustrasi artikel Pembajakan Siaran Byon Combat Vol 5: Hak Cipta di Era Digital" width="1200" height="630" loading="lazy" decoding="async">
-      <span class="card-cat">Hak Cipta</span>
-    </div>
-    <div class="card-body">
-      <h3 class="card-title">Pembajakan Siaran Byon Combat Vol 5: Hak Cipta di Era Digital</h3>
-      <p class="card-excerpt">Siaran ulang ilegal di TikTok, kerugian promotor, dan penyelesaian restorative justice senilai Rp1 miliar. Apa kata UU Hak Cipta?</p>
-      <div class="card-meta">
-        <time datetime="2026-03-23">23 Maret 2026</time>
-        <span aria-hidden="true">·</span>
-        <span>7 menit baca</span>
-        <span class="card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-      </div>
-    </div>
-  </a>
-</article>
-      </div>
-      <p class="empty-state" id="emptyState" hidden>Tidak ada artikel yang cocok. Coba kata kunci atau kategori lain.</p>
     </div>
   </section>
 
-  <section class="section videos" id="video">
-    <div class="wrap">
-      <div class="section-head">
-        <div>
-          <p class="eyebrow">Tonton</p>
-          <h2>Video &amp; penjelasan singkat</h2>
-          <p class="section-desc">Isu hukum yang sedang hangat, dibahas dalam format yang lebih ringan.</p>
-        </div>
-        <p class="section-count"><strong>8</strong> video</p>
-      </div>
-      <div class="videos-grid">
-        
-      <article class="video-card reveal">
-        <button class="video-frame" type="button" data-video="video/Juru Parkir Liar Yang Meresahkan.mp4" aria-label="Putar video: Juru Parkir Liar Yang Meresahkan">
-          <img src="/assets/img/poster-juru-parkir-liar.webp" alt="Poster video Juru Parkir Liar Yang Meresahkan" width="720" height="1280" loading="lazy" decoding="async">
-          <span class="video-play"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M8 5v14l11-7z" fill="currentColor" stroke="none"/></svg></span>
-          <span class="video-index">01</span>
-          <span class="video-duration">0:54</span>
-        </button>
-        <div class="video-body">
-          <h3>Juru Parkir Liar Yang Meresahkan</h3>
-          <p>Membahas persoalan juru parkir liar dari sudut pandang hukum.</p>
-        </div>
-      </article>
-      <article class="video-card reveal">
-        <button class="video-frame" type="button" data-video="video/Kecelakaan Truk VS Supercar di Jalanan.mp4" aria-label="Putar video: Kecelakaan Truk VS Supercar di Jalanan">
-          <img src="/assets/img/poster-truk-vs-supercar.webp" alt="Poster video Kecelakaan Truk VS Supercar di Jalanan" width="720" height="1280" loading="lazy" decoding="async">
-          <span class="video-play"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M8 5v14l11-7z" fill="currentColor" stroke="none"/></svg></span>
-          <span class="video-index">02</span>
-          <span class="video-duration">1:52</span>
-        </button>
-        <div class="video-body">
-          <h3>Kecelakaan Truk VS Supercar di Jalanan</h3>
-          <p>Siapa yang bertanggung jawab ketika kecelakaan melibatkan kendaraan bernilai tinggi?</p>
-        </div>
-      </article>
-      <article class="video-card reveal">
-        <button class="video-frame" type="button" data-video="video/Melawan Pembullyan di Mata Hukum.mp4" aria-label="Putar video: Melawan Pembullyan di Mata Hukum">
-          <img src="/assets/img/poster-melawan-pembullyan.webp" alt="Poster video Melawan Pembullyan di Mata Hukum" width="720" height="1280" loading="lazy" decoding="async">
-          <span class="video-play"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M8 5v14l11-7z" fill="currentColor" stroke="none"/></svg></span>
-          <span class="video-index">03</span>
-          <span class="video-duration">1:23</span>
-        </button>
-        <div class="video-body">
-          <h3>Melawan Pembullyan di Mata Hukum</h3>
-          <p>Perbuatan bullying dan konsekuensi hukumnya di Indonesia.</p>
-        </div>
-      </article>
-      <article class="video-card reveal">
-        <button class="video-frame" type="button" data-video="video/Pekerja vs Bank.mp4" aria-label="Putar video: Pekerja vs Bank">
-          <img src="/assets/img/poster-pekerja-vs-bank-kreditur.webp" alt="Poster video Pekerja vs Bank" width="720" height="1280" loading="lazy" decoding="async">
-          <span class="video-play"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M8 5v14l11-7z" fill="currentColor" stroke="none"/></svg></span>
-          <span class="video-index">04</span>
-          <span class="video-duration">3:12</span>
-        </button>
-        <div class="video-body">
-          <h3>Pekerja vs Bank</h3>
-          <p>Membahas relasi pekerja, kreditur, dan perlindungan hukum.</p>
-        </div>
-      </article>
-      <article class="video-card reveal">
-        <button class="video-frame" type="button" data-video="video/Pelanggaran Rumah Sakit Meminta Uang Muka.mp4" aria-label="Putar video: Pelanggaran Rumah Sakit Meminta Uang Muka">
-          <img src="/assets/img/poster-rumah-sakit-minta-uang-muka.webp" alt="Poster video Pelanggaran Rumah Sakit Meminta Uang Muka" width="720" height="1280" loading="lazy" decoding="async">
-          <span class="video-play"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M8 5v14l11-7z" fill="currentColor" stroke="none"/></svg></span>
-          <span class="video-index">05</span>
-          <span class="video-duration">2:21</span>
-        </button>
-        <div class="video-body">
-          <h3>Pelanggaran Rumah Sakit Meminta Uang Muka</h3>
-          <p>Apakah rumah sakit boleh menolak pasien sebelum uang muka dibayar?</p>
-        </div>
-      </article>
-      <article class="video-card reveal">
-        <button class="video-frame" type="button" data-video="video/Penghinaan Presiden dan atau Wakil Presiden.mp4" aria-label="Putar video: Penghinaan Presiden dan/atau Wakil Presiden">
-          <img src="/assets/img/poster-penghinaan-presiden-dan-atau-wakil-presiden.webp" alt="Poster video Penghinaan Presiden dan/atau Wakil Presiden" width="720" height="1280" loading="lazy" decoding="async">
-          <span class="video-play"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M8 5v14l11-7z" fill="currentColor" stroke="none"/></svg></span>
-          <span class="video-index">06</span>
-          <span class="video-duration">2:36</span>
-        </button>
-        <div class="video-body">
-          <h3>Penghinaan Presiden dan/atau Wakil Presiden</h3>
-          <p>Batas antara kritik, penghinaan, dan delik terhadap kepala negara.</p>
-        </div>
-      </article>
-      <article class="video-card reveal">
-        <button class="video-frame" type="button" data-video="video/Penjelasan Beyond The Bar.mp4" aria-label="Putar video: Penjelasan Beyond The Bar">
-          <img src="/assets/img/poster-beyond-the-bar.webp" alt="Poster video Penjelasan Beyond The Bar" width="720" height="1280" loading="lazy" decoding="async">
-          <span class="video-play"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M8 5v14l11-7z" fill="currentColor" stroke="none"/></svg></span>
-          <span class="video-index">07</span>
-          <span class="video-duration">1:12</span>
-        </button>
-        <div class="video-body">
-          <h3>Penjelasan Beyond The Bar</h3>
-          <p>Penjelasan singkat mengenai konsep dan konteks Beyond The Bar.</p>
-        </div>
-      </article>
-      <article class="video-card reveal">
-        <button class="video-frame" type="button" data-video="video/Perusakam Mata Uang Rupiah.mp4" aria-label="Putar video: Perusakan Mata Uang Rupiah">
-          <img src="/assets/img/poster-perusakan-mata-uang-rupiah.webp" alt="Poster video Perusakan Mata Uang Rupiah" width="720" height="1280" loading="lazy" decoding="async">
-          <span class="video-play"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M8 5v14l11-7z" fill="currentColor" stroke="none"/></svg></span>
-          <span class="video-index">08</span>
-          <span class="video-duration">1:42</span>
-        </button>
-        <div class="video-body">
-          <h3>Perusakan Mata Uang Rupiah</h3>
-          <p>Konsekuensi hukum merusak, mencoret, atau memperlakukan rupiah secara sembarangan.</p>
-        </div>
-      </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="section posters" id="poster">
-    <div class="wrap">
-      <div class="section-head">
-        <div>
-          <p class="eyebrow">Galeri</p>
-          <h2>Poster hukum</h2>
-          <p class="section-desc">Ringkasan visual dari isu-isu hukum yang pernah saya bahas.</p>
-        </div>
-        <p class="section-count"><strong>8</strong> poster</p>
-      </div>
-      <div class="posters-grid">
-        
-      <button class="poster-card reveal" type="button" data-full="poster/Beyond The Bar.png" data-title="Beyond The Bar" aria-label="Perbesar poster Beyond The Bar">
-        <img src="/assets/img/poster-beyond-the-bar.webp" alt="Poster hukum: Beyond The Bar" width="720" height="1280" loading="lazy" decoding="async">
-        <span class="poster-label">Beyond The Bar</span>
-      </button>
-      <button class="poster-card reveal" type="button" data-full="poster/Juru Parkir Liar.png" data-title="Juru Parkir Liar" aria-label="Perbesar poster Juru Parkir Liar">
-        <img src="/assets/img/poster-juru-parkir-liar.webp" alt="Poster hukum: Juru Parkir Liar" width="720" height="1280" loading="lazy" decoding="async">
-        <span class="poster-label">Juru Parkir Liar</span>
-      </button>
-      <button class="poster-card reveal" type="button" data-full="poster/Melawan Pembullyan.png" data-title="Melawan Pembullyan" aria-label="Perbesar poster Melawan Pembullyan">
-        <img src="/assets/img/poster-melawan-pembullyan.webp" alt="Poster hukum: Melawan Pembullyan" width="720" height="1280" loading="lazy" decoding="async">
-        <span class="poster-label">Melawan Pembullyan</span>
-      </button>
-      <button class="poster-card reveal" type="button" data-full="poster/Pekerja VS Bank (Kreditur).png" data-title="Pekerja VS Bank (Kreditur)" aria-label="Perbesar poster Pekerja VS Bank (Kreditur)">
-        <img src="/assets/img/poster-pekerja-vs-bank-kreditur.webp" alt="Poster hukum: Pekerja VS Bank (Kreditur)" width="720" height="1280" loading="lazy" decoding="async">
-        <span class="poster-label">Pekerja VS Bank (Kreditur)</span>
-      </button>
-      <button class="poster-card reveal" type="button" data-full="poster/Penghinaan Presiden dan Atau Wakil Presiden.png" data-title="Penghinaan Presiden dan/atau Wakil Presiden" aria-label="Perbesar poster Penghinaan Presiden dan/atau Wakil Presiden">
-        <img src="/assets/img/poster-penghinaan-presiden-dan-atau-wakil-presiden.webp" alt="Poster hukum: Penghinaan Presiden dan/atau Wakil Presiden" width="720" height="1280" loading="lazy" decoding="async">
-        <span class="poster-label">Penghinaan Presiden dan/atau Wakil Presiden</span>
-      </button>
-      <button class="poster-card reveal" type="button" data-full="poster/Perusakan Mata Uang Rupiah.png" data-title="Perusakan Mata Uang Rupiah" aria-label="Perbesar poster Perusakan Mata Uang Rupiah">
-        <img src="/assets/img/poster-perusakan-mata-uang-rupiah.webp" alt="Poster hukum: Perusakan Mata Uang Rupiah" width="720" height="1280" loading="lazy" decoding="async">
-        <span class="poster-label">Perusakan Mata Uang Rupiah</span>
-      </button>
-      <button class="poster-card reveal" type="button" data-full="poster/Rumah Sakit Minta Uang Muka.png" data-title="Rumah Sakit Minta Uang Muka" aria-label="Perbesar poster Rumah Sakit Minta Uang Muka">
-        <img src="/assets/img/poster-rumah-sakit-minta-uang-muka.webp" alt="Poster hukum: Rumah Sakit Minta Uang Muka" width="720" height="1280" loading="lazy" decoding="async">
-        <span class="poster-label">Rumah Sakit Minta Uang Muka</span>
-      </button>
-      <button class="poster-card reveal" type="button" data-full="poster/Truk VS Supercar.png" data-title="Truk VS Supercar" aria-label="Perbesar poster Truk VS Supercar">
-        <img src="/assets/img/poster-truk-vs-supercar.webp" alt="Poster hukum: Truk VS Supercar" width="720" height="1280" loading="lazy" decoding="async">
-        <span class="poster-label">Truk VS Supercar</span>
-      </button>
-      </div>
-    </div>
-  </section>
-
-  <section class="section about" id="tentang">
-    <div class="wrap about-grid">
-      <div class="about-portrait">
+  <section class="section wrap about" id="tentang">
+    <div class="about-grid">
+      <div class="about-photo">
         <img src="/assets/img/profile-800.webp" alt="Foto Chaelvin Bong" width="900" height="1352" loading="lazy" decoding="async">
       </div>
-      <div class="about-copy">
-        <p class="eyebrow">Tentang penulis</p>
-        <h2>Chaelvin Bong</h2>
-        <p>Nama saya Chaelvin Bong dan saya adalah lulusan SMKS Ananda Kota Bekasi dengan jurusan TKJ, tapi sekarang saya berganti fokus ke jurusan Hukum Bisnis di Podomoro University.</p>
-        <p>Dengan background saya sebagai orang IT, sekarang saya bisa membuat situs ini untuk membagikan Artikel Analisa Hukum saya yang juga menjadi kesenangan pribadi bagi saya sendiri dan mungkin juga bisa menjadi edukasi untuk kalian.</p>
-        <ul class="focus-list">
-          <li>Hukum Bisnis</li>
-          <li>Hak Cipta &amp; Industri Kreatif</li>
-          <li>Perlindungan Konsumen</li>
-          <li>Perlindungan Data Pribadi</li>
-        </ul>
-        <div class="socials"><a class="social " href="https://www.instagram.com/yesitsvin_/" target="_blank" rel="noopener me" aria-label="Instagram — @yesitsvin_"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor" stroke="none"/></svg><span>Instagram</span></a><a class="social " href="https://www.tiktok.com/@chaelvin_bong" target="_blank" rel="noopener me" aria-label="TikTok — @chaelvin_bong"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M15 4v9.5a4.5 4.5 0 1 1-4-4.47"/><path d="M15 4c.4 2.3 1.9 3.8 4.5 4"/></svg><span>TikTok</span></a><a class="social " href="https://www.linkedin.com/in/chaelvin-bong-a5a801290/" target="_blank" rel="noopener me" aria-label="LinkedIn — Chaelvin Bong"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4"/></svg><span>LinkedIn</span></a></div>
+      <div class="about-text">
+        <h2>Tentang saya</h2>
+        <p>Nama saya Chaelvin Bong. Saya lulusan SMKS Ananda Kota Bekasi jurusan TKJ, dan sekarang menempuh Hukum Bisnis di Podomoro University.</p>
+        <p>Latar belakang IT membuat saya terbiasa membongkar sistem. Sekarang kebiasaan itu saya pakai untuk membaca peraturan, putusan, dan kasus hukum.</p>
+        <p>Yang paling sering saya tulis: hukum bisnis, hak cipta, perlindungan konsumen, dan perlindungan data pribadi.</p>
+        <p class="about-links"><a href="https://www.instagram.com/yesitsvin_/" target="_blank" rel="noopener me">Instagram</a><a href="https://www.tiktok.com/@chaelvin_bong" target="_blank" rel="noopener me">TikTok</a><a href="https://www.linkedin.com/in/chaelvin-bong-a5a801290/" target="_blank" rel="noopener me">LinkedIn</a></p>
       </div>
     </div>
   </section>
 
-  <section class="section support">
-    <div class="wrap support-card">
-      <div>
-        <p class="eyebrow">Dukung</p>
-        <h2>Bantu tulisan ini tetap gratis</h2>
-        <p>Setiap dukungan membantu saya terus menulis analisis hukum yang mendalam, gratis, dan bisa diakses siapa saja.</p>
-      </div>
-      <a class="btn btn-primary" href="https://sociabuzz.com/chaelvinnn/tribe" target="_blank" rel="noopener">Dukung lewat Sociabuzz <svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-    </div>
+  <section class="section wrap support">
+    <p>Kalau tulisan di sini berguna, kamu bisa <a href="https://sociabuzz.com/chaelvinnn/tribe" target="_blank" rel="noopener">mendukung saya di Sociabuzz</a>. Tidak wajib—membaca saja sudah cukup.</p>
   </section>
 </main>
 
@@ -566,50 +321,37 @@
   <div class="wrap footer-grid">
     <div class="footer-brand">
       <a class="brand" href="/">
-        <span class="brand-mark" aria-hidden="true">CB</span>
-        <span class="brand-text">Chaelvin <em>Legally</em></span>
+        <span class="brand-name">Chaelvin Bong</span>
+        <span class="brand-sub">Catatan hukum</span>
       </a>
-      <p>Blog analisis hukum oleh Chaelvin Bong. Dibuat untuk siapa pun yang ingin memahami hukum tanpa harus tenggelam dalam jargon.</p>
-      <div class="socials"><a class="social " href="https://www.instagram.com/yesitsvin_/" target="_blank" rel="noopener me" aria-label="Instagram — @yesitsvin_"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor" stroke="none"/></svg><span>Instagram</span></a><a class="social " href="https://www.tiktok.com/@chaelvin_bong" target="_blank" rel="noopener me" aria-label="TikTok — @chaelvin_bong"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M15 4v9.5a4.5 4.5 0 1 1-4-4.47"/><path d="M15 4c.4 2.3 1.9 3.8 4.5 4"/></svg><span>TikTok</span></a><a class="social " href="https://www.linkedin.com/in/chaelvin-bong-a5a801290/" target="_blank" rel="noopener me" aria-label="LinkedIn — Chaelvin Bong"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4"/></svg><span>LinkedIn</span></a></div>
+      <p>Analisis hukum oleh Chaelvin Bong, mahasiswa Hukum Bisnis di Podomoro University.</p>
     </div>
     <nav class="footer-nav" aria-label="Navigasi footer">
-      <h2>Jelajahi</h2>
-      <a href="/#artikel">Artikel</a>
-      <a href="/#video">Video</a>
-      <a href="/#poster">Poster</a>
+      <h2>Halaman</h2>
+      <a href="/#tulisan">Tulisan</a>
       <a href="/#tentang">Tentang</a>
+      <a href="https://sociabuzz.com/chaelvinnn/tribe" target="_blank" rel="noopener">Dukung</a>
     </nav>
     <div class="footer-nav">
-      <h2>Terhubung</h2>
-      <a href="/feed.xml">RSS Feed</a>
-      <a href="/llms.txt">llms.txt</a>
+      <h2>Lainnya</h2>
+      <a href="/feed.xml">RSS</a>
       <a href="/sitemap.xml">Sitemap</a>
-      <a href="https://sociabuzz.com/chaelvinnn/tribe" target="_blank" rel="noopener">Dukung lewat Sociabuzz</a>
+      <a href="/llms.txt">llms.txt</a>
+    </div>
+    <div class="footer-nav">
+      <h2>Terhubung</h2>
+      <a href="https://www.instagram.com/yesitsvin_/" target="_blank" rel="noopener me">Instagram</a>
+      <a href="https://www.tiktok.com/@chaelvin_bong" target="_blank" rel="noopener me">TikTok</a>
+      <a href="https://www.linkedin.com/in/chaelvin-bong-a5a801290/" target="_blank" rel="noopener me">LinkedIn</a>
     </div>
   </div>
   <div class="wrap footer-bottom">
-    <p>© 2026 Chaelvin Legally. Hak cipta atas tulisan tetap milik penulis.</p>
-    <p class="disclaimer">Artikel di situs ini bersifat edukasi dan bukan nasihat hukum untuk kasus tertentu.</p>
+    <p>© 2026 Chaelvin Legally. Tulisan tetap milik penulis.</p>
+    <p class="disclaimer">Bersifat edukasi, bukan nasihat hukum untuk kasus tertentu.</p>
   </div>
 </footer>
 <button class="to-top" id="toTop" type="button" aria-label="Kembali ke atas"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-<div class="lightbox" id="lightbox" hidden>
-  <div class="lightbox-backdrop" data-close></div>
-  <div class="lightbox-inner" role="dialog" aria-modal="true" aria-label="Pratinjau poster">
-    <button class="lightbox-close" type="button" data-close aria-label="Tutup pratinjau"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-    <img id="lightboxImg" alt="" hidden>
-    <p id="lightboxCaption"></p>
-  </div>
-</div>
-<div class="video-modal" id="videoModal" hidden>
-  <div class="video-backdrop" data-close-video></div>
-  <div class="video-dialog" role="dialog" aria-modal="true" aria-label="Pemutar video">
-    <button class="lightbox-close" type="button" data-close-video aria-label="Tutup video"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-    <video id="videoPlayer" controls playsinline preload="none"></video>
-  </div>
-</div>
 
 <script src="/script.js" defer></script>
 </body>
