@@ -4,7 +4,7 @@
 Only three things are produced:
   * the author photo in two sizes,
   * favicons derived from the existing logo,
-  * quiet, typographic Open Graph cards.
+  * dark, typographic Open Graph cards.
 
 There are no cover images, thumbnails, or posters.
 """
@@ -12,7 +12,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT
@@ -21,13 +21,18 @@ OUT_OG = ROOT / "assets" / "og"
 OUT_IMG.mkdir(parents=True, exist_ok=True)
 OUT_OG.mkdir(parents=True, exist_ok=True)
 
+# Social cards follow the dark editorial palette from style.css.
+BG = (12, 13, 11)
+BG_2 = (20, 23, 19)
+CREAM = (242, 239, 230)
+TEXT_SOFT = (221, 217, 204)
+MUTED = (164, 162, 150)
+FAINT = (122, 120, 109)
+RULE = (48, 50, 43)
+GOLD = (198, 161, 91)
+
+# Favicons keep the warm paper mark so the logo stays legible on any tab bar.
 PAPER = (245, 241, 232)
-INK = (30, 27, 22)
-INK_SOFT = (60, 56, 49)
-MUTED = (107, 100, 89)
-FAINT = (139, 131, 117)
-RULE = (221, 213, 197)
-ACCENT = (140, 59, 46)
 
 F_SERIF = "/usr/share/fonts/truetype/gelasio-zorin-os/Gelasio-Regular.ttf"
 F_SERIF_M = "/usr/share/fonts/truetype/gelasio-zorin-os/Gelasio-Medium.ttf"
@@ -92,12 +97,37 @@ def fit_title(d: ImageDraw.ImageDraw, text: str, max_w: int, max_lines: int = 4)
     return fnt, wrap(d, text, fnt, max_w)
 
 
-def paper() -> Image.Image:
-    return Image.new("RGB", (1200, 630), PAPER)
+def canvas() -> Image.Image:
+    """Dark ink canvas with a soft brass glow and hairline grid."""
+    w, h = 1200, 630
+    img = Image.new("RGB", (w, h), BG)
+    d = ImageDraw.Draw(img)
+    for y in range(h):
+        t = y / (h - 1)
+        colour = tuple(int(BG[i] + (BG_2[i] - BG[i]) * t) for i in range(3))
+        d.line((0, y, w, y), fill=colour)
+
+    glow = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    gd = ImageDraw.Draw(glow)
+    cx, cy = int(w * 0.82), int(h * 0.72)
+    for r in range(520, 0, -8):
+        alpha = int(15 * (1 - r / 520))
+        gd.ellipse((cx - r, cy - int(r * 0.72), cx + r, cy + int(r * 0.72)),
+                   fill=GOLD + (alpha,))
+    glow = glow.filter(ImageFilter.GaussianBlur(18))
+    img = Image.alpha_composite(img.convert("RGBA"), glow).convert("RGB")
+
+    grid = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    gd = ImageDraw.Draw(grid)
+    for x in range(0, w, 60):
+        gd.line((x, 0, x, h), fill=(242, 239, 230, 5))
+    for y in range(0, h, 60):
+        gd.line((0, y, w, y), fill=(242, 239, 230, 5))
+    return Image.alpha_composite(img.convert("RGBA"), grid).convert("RGB")
 
 
 def masthead(d: ImageDraw.ImageDraw, right: str = "") -> None:
-    tracked(d, (76, 60), "CHAELVIN BONG", font(F_SANS_SB, 19), INK, 2.6)
+    tracked(d, (76, 60), "CHAELVIN BONG", font(F_SANS_SB, 19), CREAM, 2.6)
     if right:
         d.text((1124 - d.textlength(right, font=font(F_SANS, 17)), 63), right,
                font=font(F_SANS, 17), fill=FAINT)
@@ -105,21 +135,21 @@ def masthead(d: ImageDraw.ImageDraw, right: str = "") -> None:
 
 
 def make_article_og(slug: str, category: str, date: str, title: str) -> None:
-    img = paper()
+    img = canvas()
     d = ImageDraw.Draw(img)
     masthead(d, "CATATAN HUKUM")
 
-    tracked(d, (76, 142), category.upper(), font(F_SANS_SB, 18), ACCENT, 2.2)
+    tracked(d, (76, 142), category.upper(), font(F_SANS_SB, 18), GOLD, 2.2)
 
     fnt, lines = fit_title(d, title, 1010, 4)
     line_h = int(fnt.size * 1.2)
     y = 208
     for line in lines:
-        d.text((76, y), line, font=fnt, fill=INK)
+        d.text((76, y), line, font=fnt, fill=CREAM)
         y += line_h
 
     d.line((76, 524, 1124, 524), fill=RULE, width=1)
-    d.text((76, 548), "Chaelvin Bong", font=font(F_SANS_SB, 19), fill=INK_SOFT)
+    d.text((76, 548), "Chaelvin Bong", font=font(F_SANS_SB, 19), fill=TEXT_SOFT)
     d.text((286, 549), "·  " + date, font=font(F_SANS, 18), fill=MUTED)
     domain = "chaelvinlegally.web.id"
     d.text((1124 - d.textlength(domain, font=font(F_SANS, 18)), 549), domain,
@@ -129,24 +159,23 @@ def make_article_og(slug: str, category: str, date: str, title: str) -> None:
 
 
 def make_home_og() -> None:
-    img = paper()
+    img = canvas()
     d = ImageDraw.Draw(img)
+
+    d.text((880, 96), "§", font=font(F_SERIF_SB, 420), fill=(43, 40, 31))
     masthead(d, "BLOG HUKUM INDEPENDEN")
 
-    d.text((76, 164), "Catatan hukum,", font=font(F_SERIF_SB, 78), fill=INK)
-    d.text((76, 254), "tanpa jargon.", font=font(F_SERIF_SB, 78), fill=INK)
+    d.text((76, 150), "Analisa Hukum", font=font(F_SERIF_SB, 66), fill=CREAM)
+    d.text((76, 222), "Bersama", font=font(F_SERIF_I, 58), fill=CREAM)
+    d.text((76, 292), "Chaelvin Bong", font=font(F_SERIF_SB, 66), fill=GOLD)
 
-    d.text((76, 374), "Hukum perdata, pidana, hak cipta, dan isu sehari-hari.",
-           font=font(F_SERIF_I, 34), fill=MUTED)
-    d.text((76, 424), "Ditulis dengan bahasa yang dipakai sendiri.",
-           font=font(F_SERIF_I, 34), fill=MUTED)
+    d.text((76, 402), "Hukum perdata, pidana, hak cipta, dan isu sehari-hari.",
+           font=font(F_SANS, 24), fill=MUTED)
+    d.text((76, 438), "Ditulis dengan bahasa yang dipakai sendiri.",
+           font=font(F_SANS, 24), fill=MUTED)
 
     d.line((76, 524, 1124, 524), fill=RULE, width=1)
-    d.text((76, 548), "Chaelvin Bong", font=font(F_SANS_SB, 19), fill=INK_SOFT)
-    d.text((286, 549), "·  Mahasiswa Hukum Bisnis", font=font(F_SANS, 18), fill=MUTED)
-    domain = "chaelvinlegally.web.id"
-    d.text((1124 - d.textlength(domain, font=font(F_SANS, 18)), 549), domain,
-           font=font(F_SANS, 18), fill=FAINT)
+    d.text((76, 548), "chaelvinlegally.web.id", font=font(F_SANS_SB, 19), fill=CREAM)
 
     img.save(OUT_OG / "home.jpg", "JPEG", quality=90, optimize=True, progressive=True)
 
@@ -175,14 +204,14 @@ def make_icons() -> None:
         logo = logo.crop(bbox)
 
     def icon(size: int) -> Image.Image:
-        canvas = Image.new("RGBA", (size, size), (0, 0, 0, 0))
-        d = ImageDraw.Draw(canvas)
+        canvas_img = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+        d = ImageDraw.Draw(canvas_img)
         d.rounded_rectangle((0, 0, size - 1, size - 1), radius=int(size * 0.22),
                             fill=PAPER + (255,))
         inner = logo.copy()
         inner.thumbnail((int(size * 0.72), int(size * 0.72)), Image.LANCZOS)
-        canvas.paste(inner, ((size - inner.width) // 2, (size - inner.height) // 2))
-        return canvas
+        canvas_img.paste(inner, ((size - inner.width) // 2, (size - inner.height) // 2))
+        return canvas_img
 
     for size in (32, 180, 192, 512):
         img = icon(size)

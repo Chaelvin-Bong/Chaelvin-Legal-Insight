@@ -15,7 +15,7 @@ Situs ini bebas dibaca dan dikutip dengan atribusi. Artikel bersifat edukasi, bu
 
 ## Halaman utama
 
-- [Beranda](https://chaelvinlegally.web.id/): daftar tulisan dan profil penulis.
+- [Beranda](https://chaelvinlegally.web.id/): daftar artikel dan profil penulis.
 
 ## Topik
 

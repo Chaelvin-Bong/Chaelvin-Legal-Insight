@@ -1,26 +1,43 @@
-/* Chaelvin Legally — small, quiet interactions. No dependencies. */
+/* Chaelvin Legally — v2 interactions. No dependencies. */
 (function () {
   "use strict";
 
   var root = document.documentElement;
   var $ = function (sel, ctx) { return (ctx || document).querySelector(sel); };
-  var $$ = function (sel, ctx) {
-    return Array.prototype.slice.call((ctx || document).querySelectorAll(sel));
-  };
+  var $$ = function (sel, ctx) { return Array.prototype.slice.call((ctx || document).querySelectorAll(sel)); };
 
   /* ---------------- Theme ---------------- */
   var themeBtn = $("#themeToggle");
+  function applyTheme(theme) {
+    root.dataset.theme = theme;
+    try { localStorage.setItem("cl-theme", theme); } catch (e) {}
+  }
   if (themeBtn) {
     themeBtn.addEventListener("click", function () {
-      var next = root.dataset.theme === "light" ? "dark" : "light";
-      root.dataset.theme = next;
-      try { localStorage.setItem("cl-theme", next); } catch (e) {}
+      applyTheme(root.dataset.theme === "light" ? "dark" : "light");
     });
   }
 
-  /* ---------------- Mobile menu ---------------- */
+  /* ---------------- Header ---------------- */
+  var header = $("#siteHeader");
   var menuBtn = $("#menuBtn");
   var nav = $("#nav");
+  var lastY = window.scrollY;
+
+  function onScrollHeader() {
+    var y = window.scrollY;
+    if (header) {
+      header.classList.toggle("is-scrolled", y > 12);
+      var menuOpen = nav && nav.classList.contains("is-open");
+      if (!menuOpen) {
+        if (y > 520 && y > lastY + 6) header.classList.add("is-hidden");
+        if (y < lastY - 6 || y < 200) header.classList.remove("is-hidden");
+      }
+    }
+    lastY = y;
+    updateProgress();
+    updateToTop();
+  }
 
   function closeMenu() {
     if (!nav || !menuBtn) return;
@@ -37,38 +54,28 @@
       menuBtn.setAttribute("aria-label", open ? "Tutup menu" : "Buka menu");
       document.body.classList.toggle("no-scroll", open);
     });
-    $$("a", nav).forEach(function (link) {
-      link.addEventListener("click", closeMenu);
-    });
+    $$("a", nav).forEach(function (a) { a.addEventListener("click", closeMenu); });
   }
 
-  /* ---------------- Header hairline + progress + back to top ---------------- */
-  var header = $("#siteHeader");
+  /* ---------------- Reading progress ---------------- */
   var progress = $("#progress span");
-  var toTop = $("#toTop");
-
-  function onScroll() {
-    if (header) header.classList.toggle("is-scrolled", window.scrollY > 8);
-    if (progress) {
-      var max = document.documentElement.scrollHeight - window.innerHeight;
-      var ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
-      progress.style.transform = "scaleX(" + ratio + ")";
-    }
-    if (toTop) toTop.classList.toggle("is-visible", window.scrollY > 640);
+  function updateProgress() {
+    if (!progress) return;
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    var p = h > 0 ? Math.min(1, Math.max(0, window.scrollY / h)) : 0;
+    progress.style.transform = "scaleX(" + p + ")";
   }
 
+  /* ---------------- Back to top ---------------- */
+  var toTop = $("#toTop");
+  function updateToTop() {
+    if (toTop) toTop.classList.toggle("is-visible", window.scrollY > 700);
+  }
   if (toTop) {
     toTop.addEventListener("click", function () {
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
   }
-
-  window.addEventListener("scroll", onScroll, { passive: true });
-  window.addEventListener("resize", function () {
-    if (window.innerWidth > 760) closeMenu();
-    onScroll();
-  });
-  onScroll();
 
   /* ---------------- Toast ---------------- */
   var toast = $("#toast");
@@ -78,12 +85,10 @@
     toast.textContent = message;
     toast.classList.add("is-visible");
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () {
-      toast.classList.remove("is-visible");
-    }, 2200);
+    toastTimer = setTimeout(function () { toast.classList.remove("is-visible"); }, 2200);
   }
 
-  /* ---------------- Copy link / citation ---------------- */
+  /* ---------------- Copy ---------------- */
   function copyText(text) {
     if (navigator.clipboard && window.isSecureContext) {
       return navigator.clipboard.writeText(text);
@@ -96,86 +101,111 @@
       ta.style.opacity = "0";
       document.body.appendChild(ta);
       ta.select();
-      try {
-        document.execCommand("copy");
-        resolve();
-      } catch (e) {
-        reject(e);
-      }
+      try { document.execCommand("copy"); resolve(); }
+      catch (e) { reject(e); }
       document.body.removeChild(ta);
     });
   }
 
   $$("[data-copy]").forEach(function (btn) {
     btn.addEventListener("click", function () {
-      copyText(btn.getAttribute("data-copy"))
-        .then(function () {
-          var isCitation = btn.classList.contains("btn-small");
-          showToast(isCitation ? "Sitasi disalin." : "Tautan disalin.");
-          var original = btn.innerHTML;
-          if (isCitation) {
-            btn.textContent = "Tersalin";
-          } else {
-            btn.innerHTML =
-              '<svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>';
-          }
-          setTimeout(function () {
-            btn.innerHTML = original;
-          }, 1600);
-        })
-        .catch(function () {
-          showToast("Gagal menyalin. Silakan salin manual.");
-        });
+      copyText(btn.getAttribute("data-copy")).then(function () {
+        showToast("Tautan disalin.");
+        var original = btn.innerHTML;
+        btn.innerHTML = '<svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>';
+        setTimeout(function () { btn.innerHTML = original; }, 1400);
+      }).catch(function () { showToast("Gagal menyalin. Silakan salin manual."); });
     });
   });
 
-  /* ---------------- Table of contents ---------------- */
-  var tocLinks = $$(".toc-link");
-  if (tocLinks.length) {
-    var byId = {};
-    tocLinks.forEach(function (link) {
-      var id = link.getAttribute("href").slice(1);
-      (byId[id] = byId[id] || []).push(link);
+  /* ---------------- Article search + filter ---------------- */
+  var searchInput = $("#searchInput");
+  var grid = $("#articlesGrid");
+  if (searchInput && grid) {
+    var cards = $$(".card", grid);
+    var chips = $$(".chip");
+    var empty = $("#emptyState");
+    var activeCat = "Semua";
+
+    function normalize(s) {
+      return (s || "").toLowerCase().replace(/\s+/g, " ").trim();
+    }
+    function applyFilter() {
+      var q = normalize(searchInput.value);
+      var shown = 0;
+      cards.forEach(function (card) {
+        var text = normalize(card.textContent);
+        var cat = card.getAttribute("data-category") || "";
+        var ok = (activeCat === "Semua" || cat === activeCat) && (!q || text.indexOf(q) !== -1);
+        card.hidden = !ok;
+        if (ok) shown++;
+      });
+      if (empty) empty.hidden = shown !== 0;
+    }
+
+    searchInput.addEventListener("input", applyFilter);
+    searchInput.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") {
+        searchInput.value = "";
+        applyFilter();
+      }
     });
-
-    var headings = Object.keys(byId)
-      .map(function (id) { return document.getElementById(id); })
-      .filter(Boolean);
-
-    function setActive(id) {
-      tocLinks.forEach(function (link) { link.classList.remove("is-active"); });
-      (byId[id] || []).forEach(function (link) { link.classList.add("is-active"); });
-    }
-
-    if (headings.length && "IntersectionObserver" in window) {
-      var current = null;
-      var observer = new IntersectionObserver(
-        function (entries) {
-          entries.forEach(function (entry) {
-            if (!entry.isIntersecting) return;
-            if (current === entry.target.id) return;
-            current = entry.target.id;
-            setActive(current);
-          });
-        },
-        { rootMargin: "-16% 0px -70% 0px", threshold: 0 }
-      );
-      headings.forEach(function (h) { observer.observe(h); });
-    }
-
-    $$(".toc-mobile a", document).forEach(function (link) {
-      link.addEventListener("click", function () {
-        var box = link.closest("details");
-        if (box) box.removeAttribute("open");
+    chips.forEach(function (chip) {
+      chip.addEventListener("click", function () {
+        chips.forEach(function (c) { c.classList.remove("is-active"); });
+        chip.classList.add("is-active");
+        activeCat = chip.getAttribute("data-filter") || "Semua";
+        applyFilter();
       });
     });
   }
 
-  /* ---------------- Escape ---------------- */
+  /* Focus search with "/" */
   document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && nav && nav.classList.contains("is-open")) {
-      closeMenu();
-      if (menuBtn) menuBtn.focus();
+    var tag = (document.activeElement && document.activeElement.tagName) || "";
+    if (e.key === "/" && searchInput && tag !== "INPUT" && tag !== "TEXTAREA") {
+      e.preventDefault();
+      searchInput.focus();
     }
   });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && nav && nav.classList.contains("is-open")) closeMenu();
+  });
+
+  /* ---------------- Table of contents ---------------- */
+  var tocLinks = $$(".toc-link");
+  if (tocLinks.length && "IntersectionObserver" in window) {
+    var headings = tocLinks.map(function (link) {
+      var id = link.getAttribute("href").slice(1);
+      return document.getElementById(id);
+    }).filter(Boolean);
+
+    var byId = {};
+    tocLinks.forEach(function (link) { byId[link.getAttribute("href").slice(1)] = link; });
+
+    var current = null;
+    var tocObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        if (current) current.classList.remove("is-active");
+        var link = byId[entry.target.id];
+        if (link) {
+          link.classList.add("is-active");
+          current = link;
+        }
+      });
+    }, { rootMargin: "-18% 0px -68% 0px", threshold: 0 });
+
+    headings.forEach(function (h) { tocObserver.observe(h); });
+  }
+
+  /* ---------------- Init ---------------- */
+  window.addEventListener("scroll", onScrollHeader, { passive: true });
+  window.addEventListener("resize", function () {
+    if (window.innerWidth > 760) closeMenu();
+    updateProgress();
+  });
+  onScrollHeader();
+  updateToTop();
 })();
