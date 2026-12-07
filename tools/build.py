@@ -189,7 +189,7 @@ def header(active: str = "") -> str:
     return f"""<a class="skip-link" href="#main">Lompat ke konten</a>
 <header class="masthead" id="masthead">
   <div class="shell masthead__inner">
-    <a class="brand" href="/" aria-label="{SITE['name']} — beranda">
+    <a class="brand" href="/">
       <span class="brand__mark" aria-hidden="true">CL</span>
       <span class="brand__name">Chaelvin <em>Legally</em></span>
     </a>
@@ -217,7 +217,7 @@ def footer() -> str:
     return f"""<footer class="footer">
   <div class="shell footer__grid">
     <div class="footer__brand">
-      <a class="brand" href="/" aria-label="{SITE['name']} — beranda">
+      <a class="brand" href="/">
         <span class="brand__mark" aria-hidden="true">CL</span>
         <span class="brand__name">Chaelvin <em>Legally</em></span>
       </a>
@@ -317,6 +317,7 @@ def head(
 <meta name="twitter:title" content="{esc(title)}">
 <meta name="twitter:description" content="{esc(description)}">
 <meta name="twitter:image" content="{esc(og)}">
+<meta name="twitter:image:alt" content="{esc(title)}">
 <link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="/assets/img/favicon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
