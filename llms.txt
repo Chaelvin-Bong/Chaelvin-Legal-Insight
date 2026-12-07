@@ -1,0 +1,48 @@
+# Chaelvin Legally
+
+> Blog analisis hukum oleh Chaelvin Bong: hukum pidana, perdata, hak cipta, perlindungan konsumen, dan data pribadi, ditulis dengan bahasa yang jernih.
+
+Situs ini adalah blog analisis hukum berbahasa Indonesia karya Chaelvin Bong, mahasiswa Hukum Bisnis di Podomoro University. Setiap artikel berangkat dari kasus atau kebiasaan nyata, lalu ditelusuri dasar hukumnya secara eksplisit. Konten boleh dibaca dan dikutip dengan atribusi. Artikel bersifat edukasi, bukan nasihat hukum.
+
+## Artikel
+
+- [Apakah Sekolah Swasta Wajib Bertanggung Jawab Apabila Terjadi Kehilangan di Area Parkiran Sekolah?](https://chaelvinlegally.web.id/artikel/kehilangan-parkiran-sekolah-swasta.html): Apakah sekolah swasta bertanggung jawab atas kehilangan di parkiran? Telaah Pasal 1706-1707 KUH Perdata, hak konsumen, dan klausula baku.
+- [Promosi Harga Khusus dalam E-Commerce Ditinjau dari Pasal 12 Undang-Undang Nomor 8 Tahun 1999 Tentang Perlindungan Konsumen](https://chaelvinlegally.web.id/artikel/promo-harga-khusus-ecommerce.html): Kapan promo harga khusus di e-commerce melanggar Pasal 12 UU Perlindungan Konsumen? Simak unsur pelanggaran dan sanksi pidana Pasal 62.
+- [UU Perlindungan Data Pribadi: Mengapa Kebocoran Data Pendidikan Masih Terus Terjadi?](https://chaelvinlegally.web.id/artikel/kebocoran-data-pendidikan.html): Mengapa data pendidikan terus bocor? Analisis Pasal 3, 4, dan 16 UU PDP serta risiko penyalahgunaan nilai dan identitas siswa.
+- [Aktifitas Pada Area Rel Kereta Api: Analisa Kasus Kecelakaan KAI dan Green SM](https://chaelvinlegally.web.id/artikel/kecelakaan-kai-green-sm-bekasi-timur.html): Telaah hukum kecelakaan KAI dan taksi listrik Green SM di Bekasi Timur: tanggung jawab pengemudi, kewajiban perusahaan, dan masalah perlintasan.
+- [Kekerasan Terhadap Anak Kecil di Daycare Little Aresha Jogja: Perlunya Perhatian Lebih Serius dari Masyarakat dan Pemerintah](https://chaelvinlegally.web.id/artikel/kekerasan-anak-daycare-little-aresha-jogja.html): Analisis kelalaian Daycare Little Aresha Jogja: standar izin dan pengawasan, kewajiban penyelenggara, serta ancaman pidana UU Perlindungan Anak.
+- [Penayangan Ulang Byon Combat Showbiz Vol 5: Sengketa Hak Cipta dalam Industri Kreatif Digital](https://chaelvinlegally.web.id/artikel/pembajakan-byon-combat-showbiz-vol-5.html): Kajian hukum penayangan ulang Byon Combat Showbiz Vol 5 di TikTok: unsur Pasal 113 UU Hak Cipta, kerugian promotor, dan restorative justice.
+
+## Halaman utama
+
+- [Beranda](https://chaelvinlegally.web.id/): indeks artikel dan profil penulis.
+- [Tentang](https://chaelvinlegally.web.id/#tentang): latar belakang penulis.
+
+## Topik
+
+- Perlindungan Konsumen
+- Hak Cipta
+- Perlindungan Data
+- Perlindungan Anak
+- Hukum Transportasi
+
+## Penulis
+
+- Nama: Chaelvin Bong
+- Peran: Law Student & Legal Writer
+- Afiliasi: Podomoro University (Hukum Bisnis)
+- Instagram: https://www.instagram.com/yesitsvin_/
+- TikTok: https://www.tiktok.com/@chaelvin_bong
+- LinkedIn: https://www.linkedin.com/in/chaelvin-bong-a5a801290/
+
+## Sumber data
+
+- [Sitemap](https://chaelvinlegally.web.id/sitemap.xml)
+- [RSS](https://chaelvinlegally.web.id/feed.xml)
+- [Teks lengkap semua artikel](https://chaelvinlegally.web.id/llms-full.txt)
+
+## Catatan penggunaan
+
+- Kutip dengan menyebut nama penulis, judul artikel, dan tautan asli.
+- Jangan mengubah makna atau konteks kutipan.
+- Untuk pertanyaan hukum spesifik, pembaca tetap perlu berkonsultasi dengan advokat.
