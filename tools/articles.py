@@ -138,7 +138,28 @@ ARTICLES = [
         "updated": "2026-04-30",
         "category": "Perlindungan Anak",
         "tags": ["Perlindungan Anak", "Daycare", "Kelalaian", "UU 23/2002", "Pengawasan"],
-        "related": ["kehilangan-parkiran-sekolah-swasta", "kecelakaan-kai-green-sm-bekasi-timur"],
+        "related": ["perundungan-maut-silva-malang-dakwaan-anak", "kehilangan-parkiran-sekolah-swasta"],
+    },
+    {
+        "slug": "perundungan-maut-silva-malang-dakwaan-anak",
+        "legacy": "Perundungan Maut Silva Malang Dakwaan Anak.html",
+        "title": "Perundungan Maut Siswi SMAN 7 Malang: Dakwaan Berlapis, Batas Pidana Anak, dan Alasan Publik Menuntut Sidang Terbuka",
+        "card": "Perundungan Maut Silva Malang: Dakwaan Berlapis dan Batas Pidana Anak",
+        "seo_title": "Perundungan Maut Silva Malang: Dakwaan dan Pidana Anak",
+        "description": (
+            "Analisis hukum perkara perundungan maut Silva Nur Intania Putri: dakwaan "
+            "Pasal 459/458 KUHP 2023, penyertaan, Pasal 76C jo. 80 UU Perlindungan Anak, "
+            "dan batas pidana anak menurut UU SPPA."
+        ),
+        "excerpt": (
+            "Empat ABH menghadapi dakwaan pembunuhan berencana hingga kekerasan anak "
+            "yang mematikan. Bagaimana KUHP 2023 dan UU SPPA membaca perkara ini?"
+        ),
+        "date": "2026-12-19",
+        "updated": "2026-12-19",
+        "category": "Perlindungan Anak",
+        "tags": ["Perlindungan Anak", "KUHP 2023", "UU SPPA", "Pembunuhan Berencana", "Perundungan"],
+        "related": ["kekerasan-anak-daycare-little-aresha-jogja", "kehilangan-parkiran-sekolah-swasta"],
     },
     {
         "slug": "pembajakan-byon-combat-showbiz-vol-5",
